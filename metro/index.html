@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خط زياد — خريطة المشاريع</title>
+<meta name="description" content="بورتفوليو زياد محمود على شكل خريطة مترو: كل مشروع محطة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1ea; --ink:#141414; --muted:#6b6660; --line:#ddd6c8; --card:#fffdf8;
+    --web:#e63946; --desk:#2563eb; --ai:#8b5cf6; --hw:#16a34a;
+    --board:#111; --amber:#ffc531;
+    --ar:'IBM Plex Sans Arabic',system-ui,sans-serif; --mono:'Space Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--ar);
+    background-image:radial-gradient(rgba(20,20,20,.07) 1px,transparent 1px);background-size:22px 22px}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+
+  /* ---------- top bar ---------- */
+  .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 24px;background:rgba(244,241,234,.88);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+  .roundel{width:34px;height:34px;border-radius:50%;border:5px solid var(--web);display:grid;place-items:center;position:relative}
+  .roundel::after{content:"";position:absolute;inset:auto -9px;height:9px;background:var(--desk);top:50%;transform:translateY(-50%);z-index:-1}
+  .nav{display:flex;gap:6px;flex-wrap:wrap}
+  .nav a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px}
+  .nav a:hover{background:var(--ink);color:var(--paper)}
+  .nav a.alt{border:1.5px solid var(--ink)}
+
+  /* ---------- map ---------- */
+  .stage{position:relative;height:calc(100vh - 60px);min-height:620px;display:grid;grid-template-columns:minmax(320px,380px) 1fr}
+  .side{display:flex;flex-direction:column;gap:16px;padding:24px;overflow:auto;z-index:5}
+  .mapwrap{position:relative;overflow:auto;scrollbar-width:none;direction:ltr} /* ltr so scrollLeft math is simple */
+  .mapwrap::-webkit-scrollbar{display:none}
+  svg#map{display:block;width:100%;height:100%;min-width:980px}
+  .casing{fill:none;stroke:var(--paper);stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+  .track{fill:none;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;
+    animation:draw 1.6s cubic-bezier(.7,0,.3,1) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .ln{transition:opacity .35s}
+  body.focus .ln{opacity:.12}
+  body.focus .ln.on{opacity:1}
+  .st{cursor:pointer}
+  .st > *{opacity:0;animation:pop .4s ease var(--d) forwards;transform-box:fill-box;transform-origin:center}
+  @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+  .st circle.dot{fill:#fff;stroke-width:5;transition:r .2s}
+  .st:hover circle.dot,.st:focus circle.dot,.st.active circle.dot{r:14}
+  .st:focus{outline:none}
+  .st > .pulse{fill:none;stroke-width:3;opacity:0;animation:none}
+  .st.active .pulse{animation:pulse 1.4s ease-out infinite}
+  @keyframes pulse{from{r:14;opacity:.8}to{r:34;opacity:0}}
+  .st text{font-family:var(--ar);font-size:16px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round}
+  .st.active text{fill:var(--c)}
+  .hub{cursor:pointer}
+  .hub .ring{fill:#fff;stroke:var(--ink);stroke-width:7}
+  .hub:hover .ring{stroke-width:9}
+  .hub-tag rect{fill:var(--ink)}
+  .hub-tag text{fill:var(--paper);font-family:var(--ar);font-weight:700;font-size:15px}
+  .train rect{stroke:#fff;stroke-width:2.5}
+
+  /* hero card */
+  .hero{background:var(--card);
+    border:2px solid var(--ink);border-radius:18px;padding:20px 22px;box-shadow:6px 6px 0 var(--ink)}
+  .hero .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted);direction:ltr;text-align:right}
+  .hero h1{font-size:30px;line-height:1.25;margin:6px 0 8px}
+  .hero h1 span{background:linear-gradient(transparent 62%,rgba(230,57,70,.28) 62%)}
+  .hero p{color:var(--muted);font-size:15px;line-height:1.8}
+  .hero .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .b{border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+  .b.ghost{background:transparent;color:var(--ink)}
+  .b:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .legend{display:flex;flex-direction:column;gap:8px}
+  .lg{display:flex;justify-content:flex-start;align-items:center;gap:8px;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:6px 12px 6px 14px;font-size:13px;font-weight:700}
+  .lg i{width:22px;height:8px;border-radius:4px;background:var(--c)}
+  .lg small{font-family:var(--mono);color:var(--muted);font-weight:400}
+  .lg.on{background:var(--ink);color:var(--paper)}
+  .scrollhint{display:none;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .lg small{margin-inline-start:auto}
+
+  /* ---------- ticket panel ---------- */
+  .panel{position:fixed;z-index:40;top:76px;left:20px;width:min(410px,calc(100% - 40px));max-height:calc(100vh - 96px);overflow:auto;
+    background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);
+    transform:translateX(-120%) rotate(-3deg);transition:transform .5s cubic-bezier(.2,.9,.25,1.1)}
+  .panel.open{transform:none}
+  .panel .strip{background:var(--c);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+  .panel .strip span{font-family:var(--mono);font-size:12px;opacity:.9;direction:ltr}
+  .x{background:rgba(255,255,255,.2);border:0;color:#fff;width:28px;height:28px;border-radius:50%;font-size:16px}
+  .panel .body{padding:20px 22px}
+  .panel h2{font-size:26px;line-height:1.3;margin-bottom:10px}
+  .panel p{color:#3d3a36;line-height:1.85;font-size:15.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;direction:ltr;justify-content:flex-end}
+  .chips i{font-style:normal;font-family:var(--mono);font-size:12px;border:1.5px solid var(--c);color:var(--c);padding:3px 9px;border-radius:6px}
+  .perf{border:0;border-top:2px dashed var(--line);margin:18px -22px 0;position:relative}
+  .perf::before,.perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+  .perf::before{right:-13px}.perf::after{left:-13px}
+  .ride{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:16px}
+  .ride .stop{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .rb{border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px}
+  .rb:disabled{opacity:.3;cursor:default}
+  .rb:not(:disabled):hover{background:var(--ink);color:var(--paper)}
+  .golink{margin-top:14px}
+  .about-photo{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 38%;border-radius:12px;border:2px solid var(--ink);margin-bottom:14px;display:block}
+  .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .mini-stats div{border:1.5px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .mini-stats b{display:block;font-family:var(--mono);font-size:24px}
+  .mini-stats span{font-size:12px;color:var(--muted)}
+
+  /* ---------- departure board ---------- */
+  section{padding:80px 24px;max-width:1150px;margin:0 auto}
+  .sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-h h2{font-size:clamp(30px,4vw,44px)}
+  .sec-h p{color:var(--muted)}
+  .board{background:var(--board);border-radius:16px;padding:10px;box-shadow:8px 8px 0 rgba(0,0,0,.18)}
+  .row{display:grid;grid-template-columns:150px 1fr 1.3fr 110px;align-items:center;gap:14px;padding:13px 14px;border-bottom:1px solid #2a2a2a;color:#eee}
+  .row:last-child{border-bottom:0}
+  .row.head{font-family:var(--mono);font-size:11px;color:#888;letter-spacing:1.5px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+  .badge i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+  .flap{font-family:var(--mono);color:var(--amber);font-weight:700;font-size:16px;letter-spacing:.5px}
+  .flap.ar{font-family:var(--ar)}
+  .tech{font-family:var(--mono);font-size:12px;color:#9a9a9a;direction:ltr;text-align:right}
+  .board .go{background:var(--amber);color:#111;border:0;border-radius:8px;padding:7px 10px;font-weight:700;font-size:13px}
+  .board .go:hover{background:#fff}
+
+  /* ---------- contact ---------- */
+  .contact{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+  .contact h2{font-size:clamp(34px,5vw,60px);line-height:1.15}
+  .contact h2 em{font-style:normal;color:var(--web)}
+  .links{display:grid;gap:10px}
+  .lk{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:16px 18px;background:var(--card);text-decoration:none;font-weight:700;transition:.15s}
+  .lk small{font-family:var(--mono);color:var(--muted);font-weight:400;direction:ltr}
+  .lk:hover{box-shadow:5px 5px 0 var(--ink);transform:translate(-2px,-2px)}
+  footer{text-align:center;padding:30px;color:var(--muted);font-size:13px;border-top:2px solid var(--ink)}
+
+  @media (max-width:760px){
+    .top{padding:10px 16px}
+    .nav a:not(.alt){display:none}
+    .stage{height:auto;min-height:0;display:flex;flex-direction:column}
+    .side{padding:16px;overflow:visible}
+    .mapwrap{height:72vh}
+    .legend{flex-direction:row;flex-wrap:wrap}
+    .scrollhint{display:block}
+    .panel{top:auto;bottom:0;left:0;width:100%;max-height:78vh;border-radius:18px 18px 0 0;transform:translateY(110%)}
+    section{padding:56px 16px}
+    .row{grid-template-columns:1fr auto;gap:6px 12px}
+    .row .tech{grid-column:1/-1;text-align:right}
+    .row .badge{grid-column:1/-1}
+    .row.head{display:none}
+    .contact{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#map-sec"><span class="roundel"></span>خط زياد</a>
+  <nav class="nav">
+    <a href="#map-sec">الخريطة</a>
+    <a href="#board">لوحة الرحلات</a>
+    <a href="#contact">تواصل</a>
+    <a class="alt" href="../radio/">📻 نسخة الراديو</a>
+  </nav>
+</header>
+
+<div class="stage" id="map-sec">
+  <div class="side">
+  <div class="hero">
+    <div class="eyebrow">ZYAD LINE · 4 LINES · 18 STATIONS</div>
+    <h1>أهلاً، أنا <span>زياد محمود</span></h1>
+    <p>مطوّر Full-Stack بيبني ويب وديسكتوب وموبايل وذكاء اصطناعي وهاردوير. كل مشروع عملته بقى <b>محطة</b> على الخريطة دي. اضغط على أي محطة، أو اركب الجولة.</p>
+    <div class="actions">
+      <button class="b" id="tourBtn">🚇 ابدأ الجولة</button>
+      <button class="b ghost" id="aboutBtn">مين أنا؟</button>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="scrollhint" id="scrollhint">← اسحب الخريطة →</div>
+  </div>
+  <div class="mapwrap" id="mapwrap">
+    <svg id="map" viewBox="0 0 1200 800" direction="ltr" aria-label="خريطة المشاريع"></svg>
+  </div>
+</div>
+
+<aside class="panel" id="panel" aria-live="polite"></aside>
+
+<section id="board">
+  <div class="sec-h">
+    <div><h2>لوحة الرحلات</h2><p>كل المحطات في مكان واحد، لو مستعجل.</p></div>
+  </div>
+  <div class="board" id="boardRows">
+    <div class="row head"><span>LINE</span><span>STATION</span><span>STACK</span><span></span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <div>
+      <h2>آخر الخط..<br>بس أول <em>مشروعنا</em> سوا.</h2>
+      <p style="color:var(--muted);margin-top:14px;line-height:1.9">عندك فكرة لموقع، أو سيستم، أو أبلكيشن، أو حتى حاجة بأسلاك؟ ابعتلي.</p>
+    </div>
+    <div class="links">
+      <!-- عدّل الروابط دي ببياناتك -->
+      <a class="lk" href="mailto:zyad262006@gmail.com">إيميل <small>zyad262006@gmail.com</small></a>
+      <a class="lk" href="https://wa.me/201120829566" target="_blank" rel="noopener">واتساب <small dir="ltr">0112 082 9566</small></a>
+      <a class="lk" href="https://github.com/zyad630" target="_blank" rel="noopener">GitHub <small>@zyad630</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>© زياد محمود · اتعملت بإيدي، محطة محطة.</footer>
+
+<script>
+/* =================================================================
+   البيانات: عدّل هنا. كل محطة ليها مكان (x,y) على الخريطة،
+   ومكان الاسم l = n (فوق) / s (تحت) / e (يمين) / w (شمال).
+   ================================================================= */
+const HUB = { x: 600, y: 420 };
+const LINES = {
+  web:  { name: 'خط الويب و SaaS',        color: 'var(--web)',  hex: '#e63946', nodes: ['w1','w2','w3','w4','hub','w5','w6','w7','w8','w9'] },
+  desk: { name: 'خط الديسكتوب والموبايل', color: 'var(--desk)', hex: '#2563eb', nodes: ['d1','d2','hub','d3','d4'] },
+  ai:   { name: 'خط الذكاء الاصطناعي',    color: 'var(--ai)',   hex: '#8b5cf6', nodes: ['a1','a2','a3','hub'] },
+  hw:   { name: 'خط الهاردوير',           color: 'var(--hw)',   hex: '#16a34a', nodes: ['hub','h1','h2','end'] },
+};
+const ST = {
+  w1: { x:100,  y:200, l:'n', name:'قريبلك + هلا', title:'قريبلك + هلا — منصة خدمات وتوصيل', desc:'منصة موحّدة للخدمات المحلية وتوصيل الطلبات: خرايط، شات لايف بين العميل والمندوب، ولوحة إدارة كاملة.', stack:['Next.js','Express','Socket.io','PostgreSQL','Leaflet','Docker'] },
+  w2: { x:240,  y:200, l:'n', name:'بيعلي', title:'بيعلي — مبيعات ورسايل بالذكاء الاصطناعي', desc:'منصة SaaS متعددة العملاء: محادثات، طلبات، حملات وتحليلات يومية، مع عزل كامل لبيانات كل عميل.', stack:['TypeScript','Turborepo','Drizzle','PostgreSQL','Redis'] },
+  w3: { x:380,  y:200, l:'n', name:'الحِسبة SaaS', title:'الحِسبة SaaS — محاسبة سوق الخضار', desc:'نظام محاسبي سحابي لمحلات الكمسيون، بلوحة سوبر أدمن ونسخ تجريبية أوتوماتيك للعملاء.', stack:['Django REST','React','Celery','Redis','PostgreSQL'] },
+  w4: { x:490,  y:310, l:'w', name:'ERP', title:'نظام ERP', desc:'نظام موارد مؤسسة بباك إند وفرونت إند منفصلين، متجهّز للنشر بـ Docker و Nginx.', stack:['Python','Docker','Nginx'] },
+  w5: { x:740,  y:420, l:'s', name:'مشاوير', title:'تطبيق مشاوير (Ride-Hailing)', desc:'باك إند لتطبيق طلب رحلات بتتبع لحظي للسواق، وتطبيق للراكب.', stack:['Express','MongoDB','Socket.io'] },
+  w6: { x:880,  y:420, l:'s', name:'عروض واتساب', title:'عروض المنتجات على واتساب', desc:'سيستم للموظفين يبعت عروض المنتجات للعملاء (قطاعي / جملة) على واتساب حسب القسم.', stack:['Flask','SQLAlchemy','Twilio'] },
+  w7: { x:980,  y:520, l:'e', name:'StudyMate', title:'StudyMate API', desc:'API لتطبيق مذاكرة: مواد، تاسكات، جدول، متابعة تقدّم وتذكيرات، بحماية JWT.', stack:['Flask','JWT','SQLAlchemy'] },
+  w8: { x:1080, y:620, l:'e', name:'Distingo', title:'Distingo — براند شوكولاتة', desc:'لاندينج بيدج، أقسام، من نحن، تواصل وداشبورد. ريسبونسف ومرفوع على Cloudflare.', stack:['HTML','CSS','JavaScript','Cloudflare'] },
+  w9: { x:1080, y:740, l:'w', name:'عقارات', title:'موقع عقارات', desc:'واجهة حديثة لموقع عقارات.', stack:['Next.js','Tailwind'] },
+
+  d1: { x:600, y:90,  l:'e', name:'تقفيلة POS', title:'تقفيلة POS — كاشير للكافيهات والمطاعم', desc:'سيستم كاشير وإدارة كامل للكافيهات والمطاعم وقاعات البلايستيشن، بيشتغل أوفلاين 100%.', stack:['Electron','React','Vite','SQLite'] },
+  d2: { x:600, y:230, l:'e', name:'تقفيلة موبايل', title:'تقفيلة موبايل', desc:'أبلكيشن موبايل مكمّل للسيستم، فيه كاميرا وتخزين محلي وأنيميشن ناعمة.', stack:['React Native','Expo','Reanimated','SQLite'] },
+  d3: { x:600, y:580, l:'w', name:'البيان', title:'البيان — إدارة سنتر تعليمي', desc:'برنامج ديسكتوب لإدارة الطلاب والمدفوعات، معاه بوابة ويب للطلاب وسيرفر واتساب للإشعارات.', stack:['C#','WPF','Node.js','WhatsApp'] },
+  d4: { x:720, y:700, l:'e', name:'الإيجارات', title:'إدارة الاستوديوهات والإيجارات', desc:'سيستم إيجارات بواجهة ويب ونسخة ديسكتوب، وتقدر تفتحه من الموبايل على نفس الشبكة.', stack:['React','Tailwind','Node.js','Electron'] },
+
+  a1: { x:1080, y:120, l:'n', name:'Shorts Maker', title:'Video Shorts Maker', desc:'بياخد فيديو طويل ويطلّع منه Shorts لوحده: تفريغ الصوت، اختيار أحسن اللقطات، وتتبع الوش عشان الكادر الطولي.', stack:['Whisper','MediaPipe','MoviePy','PyTorch'] },
+  a2: { x:900,  y:120, l:'n', name:'أشعة القلب', title:'تحليل أشعة القلب', desc:'موديل EfficientNet بيصنّف صور أشعة القلب، وعليه واجهة ويب ترفع فيها الصورة وتاخد النتيجة.', stack:['TensorFlow','Keras','Flask'] },
+  a3: { x:750,  y:270, l:'e', name:'الخط اليدوي', title:'تحليل الخط اليدوي', desc:'كشف وتحليل الخط اليدوي بموديل YOLO مع واجهة ويب.', stack:['YOLO','OpenCV','Flask'] },
+
+  h1: { x:470, y:550, l:'w', name:'درون Savior', title:'Savior — درون إنقاذ', desc:'سيستم إنقاذ بدرون: ESP32 و Arduino مع GPS، وداشبورد لايف على سيرفر Node.js. اتقدّم في مسابقات علمية.', stack:['ESP32','Arduino','GPS','Node.js'] },
+  h2: { x:340, y:680, l:'s', name:'حساسات و ESP32', title:'كشف الحرايق · عربية RC · تراكر GPS', desc:'مشاريع إمبدد: حساس كشف حريق، عربية بتتحكم فيها لاسلكي بـ ESP32، وتتبع موقع بـ NEO GPS.', stack:['C++','ESP32','Sensors'] },
+  end:{ x:140, y:680, l:'s', name:'آخر الخط: كلّمني', title:'آخر الخط', desc:'وصلت لآخر محطة. لو عجبك اللي شفته، الخطوة الجاية إننا نعمل مشروع سوا.', stack:[], contact:true },
+};
+
+/* ================================================================= */
+const svg = document.getElementById('map'), NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+const pt = id => id === 'hub' ? HUB : ST[id];
+for (const [lk, L] of Object.entries(LINES)) L.nodes.forEach((id, i) => { if (id !== 'hub') Object.assign(ST[id], { line: lk, idx: i }); });
+const stops = lk => LINES[lk].nodes.filter(n => n !== 'hub');
+
+// defs: photo clip
+const defs = el('defs', {}, svg);
+const cp = el('clipPath', { id: 'hubclip' }, defs); el('circle', { cx: HUB.x, cy: HUB.y, r: 50 }, cp);
+
+// lines
+const lineLayer = el('g', {}, svg), trainLayer = el('g', {}, svg), stLayer = el('g', {}, svg);
+let delay = 0;
+for (const [lk, L] of Object.entries(LINES)) {
+  const d = 'M' + L.nodes.map(n => `${pt(n).x} ${pt(n).y}`).join(' L');
+  L.d = d;
+  const g = el('g', { class: 'ln', 'data-line': lk }, lineLayer);
+  el('path', { d, class: 'casing' }, g);
+  el('path', { d, class: 'track', stroke: L.hex, pathLength: 1, style: `animation-delay:${delay}s` }, g);
+  // ambient train shuttling back and forth
+  const t = el('g', { class: 'train ln', 'data-line': lk }, trainLayer);
+  el('rect', { x: -13, y: -6, width: 26, height: 12, rx: 6, fill: L.hex }, t);
+  el('animateMotion', { dur: (L.nodes.length * 2.6) + 's', path: d, rotate: 'auto', repeatCount: 'indefinite', keyPoints: '0;1;0', keyTimes: '0;0.5;1', calcMode: 'linear', begin: (delay + 1.6) + 's' }, t);
+  L.g = g; L.t = t; delay += .35;
+}
+
+// stations
+let k = 0;
+for (const [id, s] of Object.entries(ST)) {
+  const L = LINES[s.line], first = s.idx === 0, last = s.idx === L.nodes.length - 1;
+  const g = el('g', { class: 'st ln', 'data-id': id, 'data-line': s.line, tabindex: 0, role: 'button', 'aria-label': s.title,
+    style: `--c:${L.hex};--d:${1.4 + k++ * .05}s` }, stLayer);
+  el('circle', { class: 'pulse', cx: s.x, cy: s.y, r: 14, stroke: L.hex }, g);
+  el('circle', { class: 'dot', cx: s.x, cy: s.y, r: first || last ? 12 : 10, stroke: L.hex, 'stroke-width': first || last ? 6 : 5 }, g);
+  // labels are RTL (so mixed Arabic/English reads right); in RTL "end" is the left edge
+  const o = { n: [0, -24, 'middle'], s: [0, 34, 'middle'], e: [22, 6, 'end'], w: [-22, 6, 'start'] }[s.l];
+  const tx = el('text', { x: s.x + o[0], y: s.y + o[1], 'text-anchor': o[2], direction: 'rtl' }, g); tx.textContent = s.name;
+  g.addEventListener('click', () => { stopTour(); open(id); });
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopTour(); open(id); } });
+  s.g = g;
+}
+
+// hub (photo)
+const hub = el('g', { class: 'hub', tabindex: 0, role: 'button', 'aria-label': 'مين أنا' }, svg);
+el('circle', { class: 'ring', cx: HUB.x, cy: HUB.y, r: 56 }, hub);
+el('image', { href: 'me.jpg', x: HUB.x - 150, y: HUB.y - 205, width: 300, height: 400, 'clip-path': 'url(#hubclip)', preserveAspectRatio: 'xMidYMid slice' }, hub);
+const tag = el('g', { class: 'hub-tag' }, hub);
+el('rect', { x: HUB.x - 62, y: HUB.y + 64, width: 124, height: 30, rx: 15 }, tag);
+const tt = el('text', { x: HUB.x, y: HUB.y + 84, 'text-anchor': 'middle' }, tag); tt.textContent = 'محطة زياد ⟲';
+hub.addEventListener('click', () => { stopTour(); openAbout(); });
+hub.addEventListener('keydown', e => { if (e.key === 'Enter') openAbout(); });
+
+// the rideable train
+const rider = el('g', { class: 'train', style: 'display:none' }, svg);
+const riderBody = el('rect', { x: -20, y: -9, width: 40, height: 18, rx: 9, fill: '#141414' }, rider);
+el('circle', { cx: 11, cy: 0, r: 3.5, fill: '#ffc531' }, rider);
+
+/* ---------- legend + focus mode ---------- */
+const legend = document.getElementById('legend');
+let focused = null;
+for (const [lk, L] of Object.entries(LINES)) {
+  const b = document.createElement('button');
+  b.className = 'lg'; b.style.setProperty('--c', L.hex);
+  b.innerHTML = `<i></i>${L.name}<small>${stops(lk).filter(s => !ST[s].contact).length}</small>`;
+  b.onclick = () => setFocus(focused === lk ? null : lk);
+  L.btn = b; legend.appendChild(b);
+}
+function setFocus(lk) {
+  focused = lk; document.body.classList.toggle('focus', !!lk);
+  document.querySelectorAll('.ln').forEach(n => n.classList.toggle('on', n.dataset.line === lk));
+  for (const [k2, L] of Object.entries(LINES)) L.btn.classList.toggle('on', k2 === lk);
+}
+
+/* ---------- panel ---------- */
+const panel = document.getElementById('panel');
+let current = null;
+function open(id) {
+  const s = ST[id], L = LINES[s.line], list = stops(s.line), i = list.indexOf(id);
+  current = id;
+  document.querySelectorAll('.st.active').forEach(n => n.classList.remove('active')); s.g.classList.add('active');
+  panel.style.setProperty('--c', L.hex);
+  panel.innerHTML = `
+    <div class="strip">${L.name}<span>STOP ${String(i + 1).padStart(2, '0')}/${String(list.length).padStart(2, '0')}</span><button class="x" aria-label="قفل">✕</button></div>
+    <div class="body">
+      <h2>${s.title}</h2>
+      <p>${s.desc}</p>
+      ${s.stack.length ? `<div class="chips">${s.stack.map(t => `<i>${t}</i>`).join('')}</div>` : ''}
+      ${s.link ? `<a class="b golink" href="${s.link}" target="_blank" rel="noopener">شوف المشروع ↗</a>` : ''}
+      ${s.contact ? `<a class="b golink" href="#contact">يلا نتكلم ←</a>` : ''}
+      <hr class="perf">
+      <div class="ride">
+        <button class="rb" data-go="-1" ${i === 0 ? 'disabled' : ''}>→ السابقة</button>
+        <span class="stop">🚇 اركب القطر</span>
+        <button class="rb" data-go="1" ${i === list.length - 1 ? 'disabled' : ''}>التالية ←</button>
+      </div>
+    </div>`;
+  panel.classList.add('open');
+  panel.querySelector('.x').onclick = close;
+  panel.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { stopTour(); ride(id, list[i + +b.dataset.go]); });
+  centerOn(s);
+}
+function openAbout() {
+  current = 'hub';
+  document.querySelectorAll('.st.active').forEach(n => n.classList.remove('active'));
+  panel.style.setProperty('--c', '#141414');
+  panel.innerHTML = `
+    <div class="strip">محطة التقاطع<span>ALL LINES</span><button class="x" aria-label="قفل">✕</button></div>
+    <div class="body">
+      <img class="about-photo" src="me.jpg" alt="زياد محمود">
+      <h2>زياد محمود</h2>
+      <p>أنا المحطة اللي كل الخطوط بتتقابل فيها. بحب آخد الفكرة من أولها لآخرها: تصميم، فرونت، باك، داتابيز، نشر. ولو المشروع محتاج أسلاك وحساسات، بعملها برضه.</p>
+      <div class="mini-stats"><div><b>18</b><span>مشروع</span></div><div><b>4</b><span>خطوط</span></div><div><b>5</b><span>لغات</span></div></div>
+      <div class="chips" style="--c:#141414"><i>JS/TS</i><i>React</i><i>Next.js</i><i>Node</i><i>Python</i><i>C#</i><i>C++</i><i>PostgreSQL</i><i>Docker</i></div>
+      <a class="b golink" href="#contact">كلّمني ←</a>
+    </div>`;
+  panel.classList.add('open');
+  panel.querySelector('.x').onclick = close;
+  centerOn(HUB);
+}
+function close() { panel.classList.remove('open'); document.querySelectorAll('.st.active').forEach(n => n.classList.remove('active')); current = null; }
+addEventListener('keydown', e => { if (e.key === 'Escape') { stopTour(); close(); } });
+
+// scroll the map so a point is visible (matters on small screens)
+const wrap = document.getElementById('mapwrap');
+function centerOn(p, instant) {
+  if (wrap.scrollWidth <= wrap.clientWidth + 2 && wrap.scrollHeight <= wrap.clientHeight + 2) return;
+  const r = svg.getBoundingClientRect(), sx = r.width / 1200, sy = r.height / 800, scale = Math.min(sx, sy);
+  const ox = (r.width - 1200 * scale) / 2, oy = (r.height - 800 * scale) / 2;
+  wrap.scrollTo({ left: ox + p.x * scale - wrap.clientWidth / 2, top: oy + p.y * scale - wrap.clientHeight / 3, behavior: instant ? 'auto' : 'smooth' });
+}
+
+/* ---------- ride the train between two stations on the same line ---------- */
+let riding = null;
+function ride(fromId, toId) {
+  const a = ST[fromId], b = ST[toId];
+  if (a.line !== b.line) { open(toId); return Promise.resolve(); }
+  const nodes = LINES[a.line].nodes, step = a.idx < b.idx ? 1 : -1, pts = [];
+  for (let i = a.idx; i !== b.idx + step; i += step) pts.push(pt(nodes[i]));
+  const segs = []; let total = 0;
+  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); segs.push(l); total += l; }
+  riderBody.setAttribute('fill', LINES[a.line].hex);
+  rider.style.display = '';
+  panel.classList.remove('open');
+  const dur = Math.max(700, total * 2.4), t0 = performance.now();
+  if (riding) cancelAnimationFrame(riding.raf);
+  return new Promise(res => {
+    riding = { res };
+    const tick = now => {
+      let p = Math.min(1, (now - t0) / dur); p = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      let d = p * total, i = 0; while (i < segs.length - 1 && d > segs[i]) { d -= segs[i]; i++; }
+      const P = pts[i], Q = pts[i + 1], f = segs[i] ? d / segs[i] : 1;
+      const x = P.x + (Q.x - P.x) * f, y = P.y + (Q.y - P.y) * f, ang = Math.atan2(Q.y - P.y, Q.x - P.x) * 180 / Math.PI;
+      rider.setAttribute('transform', `translate(${x} ${y}) rotate(${ang})`);
+      if (p < 1) riding.raf = requestAnimationFrame(tick);
+      else { rider.style.display = 'none'; riding = null; open(toId); res(); }
+    };
+    riding.raf = requestAnimationFrame(tick);
+  });
+}
+
+/* ---------- guided tour ---------- */
+let touring = false;
+const tourBtn = document.getElementById('tourBtn');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function tour() {
+  touring = true; tourBtn.textContent = '⏹ وقّف الجولة';
+  openAbout(); await sleep(3800);
+  for (const lk of Object.keys(LINES)) {
+    if (!touring) return;
+    setFocus(lk);
+    const list = stops(lk);
+    open(list[0]); await sleep(3200);
+    for (let i = 1; i < list.length && touring; i++) { await ride(list[i - 1], list[i]); if (touring) await sleep(3200); }
+  }
+  stopTour();
+}
+function stopTour() { if (!touring) return; touring = false; tourBtn.textContent = '🚇 ابدأ الجولة'; setFocus(null); }
+tourBtn.onclick = () => touring ? stopTour() : tour();
+document.getElementById('aboutBtn').onclick = () => { stopTour(); openAbout(); };
+
+/* ---------- departure board with split-flap text ---------- */
+const rows = document.getElementById('boardRows');
+for (const [lk, L] of Object.entries(LINES)) for (const id of stops(lk)) {
+  const s = ST[id]; if (s.contact) continue;
+  const r = document.createElement('div'); r.className = 'row';
+  r.innerHTML = `<span class="badge" style="--c:${L.hex}"><i></i>${L.name.replace('خط ', '')}</span>
+    <span class="flap ar" data-text="${s.name}">${s.name}</span>
+    <span class="tech">${s.stack.join(' · ')}</span>
+    <span><button class="go">اركب ←</button></span>`;
+  r.querySelector('.go').onclick = () => { stopTour(); document.getElementById('map-sec').scrollIntoView(); setTimeout(() => open(id), 450); };
+  rows.appendChild(r);
+}
+const FL = 'ابتثجحخدذرزسشصضطظعغفقكلمنهويABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function flap(n) {
+  const target = n.dataset.text; let f = 0;
+  const iv = setInterval(() => {
+    f++;
+    n.textContent = [...target].map((c, i) => c === ' ' || i < f - 6 ? c : FL[Math.random() * FL.length | 0]).join('');
+    if (f > target.length + 6) { clearInterval(iv); n.textContent = target; }
+  }, 45);
+}
+new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.flap').forEach((n, i) => setTimeout(() => flap(n), i * 70)); ob.unobserve(e.target); } }), { threshold: .2 }).observe(rows);
+
+// on narrow screens, start with the hub in view
+addEventListener('load', () => centerOn(HUB, true));
+</script>
+</body>
+</html>

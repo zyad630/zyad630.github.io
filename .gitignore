@@ -1,0 +1,13 @@
+# raw screenshots (some show real names before blurring) — never publish
+shots/raw/
+صور المشاريع - للمراجعة/
+# duplicates: the site uses the .webp versions
+shots/*.jpg
+# system / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.log
+.env
+.env.*

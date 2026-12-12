@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زياد — على الهوا</title>
+<meta name="description" content="بورتفوليو على شكل راديو: دوّر المؤشر والقط المحطات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0a08; --panel:#17110d; --panel2:#1f1712;
+    --cream:#f3e6d3; --muted:#a8957f; --amber:#ffb347; --amber-d:#c97a1c;
+    --red:#ff4b2b; --line:rgba(243,230,211,.12);
+    --mono:'Space Mono',monospace; --ar:'Cairo',system-ui,sans-serif;
+    --sig:0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--cream); font-family:var(--ar);
+    overflow:hidden; display:grid; grid-template-rows:auto 1fr auto; user-select:none;
+  }
+  a{color:inherit}
+
+  /* ---------- static + CRT layers ---------- */
+  #noise{position:fixed;inset:0;width:100%;height:100%;z-index:0;image-rendering:pixelated;pointer-events:none}
+  .crt{position:fixed;inset:0;pointer-events:none;z-index:5;
+    background:
+      repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),
+      radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%);}
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse 60% 45% at 50% 42%,rgba(255,179,71,calc(var(--sig)*.13)),transparent 70%);
+    transition:background .2s}
+
+  /* ---------- header ---------- */
+  header{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+  .onair{font-family:var(--mono);font-size:11px;padding:3px 8px;border:1px solid var(--red);color:var(--red);border-radius:3px;opacity:.35;transition:.3s}
+  body.locked .onair{opacity:1;background:var(--red);color:#1a0703;box-shadow:0 0 18px var(--red)}
+  .found{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .found i{width:8px;height:8px;border-radius:50%;border:1px solid var(--muted);display:inline-block;transition:.4s}
+  .found i.on{background:var(--amber);border-color:var(--amber);box-shadow:0 0 8px var(--amber)}
+  .btn{font:inherit;font-size:13px;color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+  .btn:hover{border-color:var(--amber);color:var(--amber)}
+  .hdr-r{display:flex;align-items:center;gap:14px}
+
+  /* ---------- screen ---------- */
+  main{position:relative;z-index:4;overflow:hidden;display:grid;place-items:center;padding:0 20px}
+  .station{grid-area:1/1;width:min(760px,100%);max-height:100%;overflow:auto;padding:12px 4px 24px;
+    opacity:0;visibility:hidden;will-change:opacity,filter,transform;scrollbar-width:thin}
+  .station.active{visibility:visible}
+  .kicker{font-family:var(--mono);color:var(--amber);font-size:13px;letter-spacing:2px;margin-bottom:10px;direction:ltr;text-align:right}
+  h1{font-size:clamp(40px,8vw,92px);font-weight:900;line-height:1.05;margin-bottom:14px}
+  h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 calc(var(--sig)*30px) rgba(255,179,71,.6)}
+  h2{font-size:clamp(28px,4.4vw,46px);font-weight:900;margin-bottom:16px}
+  p.lead{font-size:clamp(16px,2vw,20px);color:var(--muted);line-height:1.9;max-width:60ch}
+  p.lead b{color:var(--cream)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{font-size:13px;border:1px solid var(--line);padding:5px 12px;border-radius:999px;color:var(--muted)}
+
+  /* playlist */
+  .playlist{list-style:none;border-top:1px solid var(--line)}
+  .playlist li{display:grid;grid-template-columns:36px 1fr minmax(80px,38%) 48px;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid var(--line)}
+  .playlist .no,.playlist .d{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .playlist .n{font-weight:700}
+  .playlist .bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;direction:ltr}
+  .playlist .bar i{display:block;height:100%;width:calc(var(--v)*100%*var(--sig));background:linear-gradient(90deg,var(--amber-d),var(--amber))}
+  .playlist li:first-child .n::after{content:" ▶ يعزف الآن";font-size:11px;color:var(--amber);font-weight:400;margin-inline-start:6px}
+
+  /* episodes */
+  .eps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;direction:ltr;justify-content:flex-end}
+  .stack i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--amber);border:1px solid rgba(255,179,71,.25);border-radius:4px;padding:2px 7px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stats div{border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stats b{display:block;font-family:var(--mono);font-size:48px;color:var(--amber);line-height:1;text-shadow:0 0 calc(var(--sig)*22px) rgba(255,179,71,.5)}
+  .stats span{color:var(--muted);font-size:14px}
+  .rds{max-width:1200px;margin:0 auto 10px;overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--amber-d);direction:ltr;
+    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .rds span{display:inline-block;padding-left:100%;animation:rds 22s linear infinite}
+  @keyframes rds{to{transform:translateX(-100%)}}
+  .ep{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,rgba(255,179,71,.04),transparent);transition:.25s;display:block;text-decoration:none}
+  .ep:hover{border-color:var(--amber);transform:translateX(-4px)}
+  .ep-no{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:1.5px}
+  .ep h3{font-size:21px;margin:4px 0 6px}
+  .ep p{color:var(--muted);font-size:15px;line-height:1.8}
+
+  /* contact */
+  .lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
+  .line{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;transition:.25s}
+  .line:hover{border-color:var(--amber);background:rgba(255,179,71,.06)}
+  .line small{font-family:var(--mono);color:var(--muted);font-size:12px;direction:ltr}
+  .line span{font-weight:700}
+
+  /* ---------- tuner ---------- */
+  .tuner{position:relative;z-index:6;padding:14px 24px 20px;background:linear-gradient(180deg,transparent,rgba(13,10,8,.92) 30%);}
+  .deck{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;max-width:1200px;margin:0 auto}
+  .readout{direction:ltr;font-family:var(--mono);background:#0a0705;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:178px;
+    box-shadow:inset 0 0 22px rgba(0,0,0,.8)}
+  .readout .f{font-size:34px;font-weight:700;color:var(--amber);text-shadow:0 0 calc(4px + var(--sig)*14px) rgba(255,179,71,.7);line-height:1}
+  .readout .f small{font-size:13px;margin-left:6px;color:var(--amber-d)}
+  .readout .s{font-family:var(--ar);font-size:12px;color:var(--muted);margin-top:6px;direction:rtl;text-align:left;min-height:18px;white-space:nowrap}
+  .meter{display:flex;gap:3px;align-items:flex-end;height:18px;margin-top:6px}
+  .meter i{width:6px;background:#2a2019;border-radius:1px;transition:background .1s}
+  .meter i.on{background:var(--amber);box-shadow:0 0 6px var(--amber)}
+
+  .band{position:relative;direction:ltr;height:78px;border-radius:10px;background:linear-gradient(180deg,#1b140f,#120d0a);border:1px solid var(--line);
+    cursor:ew-resize;touch-action:none;overflow:hidden;box-shadow:inset 0 2px 18px rgba(0,0,0,.7)}
+  .band:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .tick{position:absolute;bottom:0;width:1px;background:rgba(243,230,211,.22);height:12px}
+  .tick.mid{height:20px;background:rgba(243,230,211,.4)}
+  .tick.big{height:28px;background:rgba(243,230,211,.6)}
+  .lbl{position:absolute;bottom:32px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .mark{position:absolute;top:10px;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--amber-d);opacity:.55}
+  .mark.found{background:var(--amber);opacity:1;box-shadow:0 0 10px var(--amber)}
+  .needle{position:absolute;top:0;bottom:0;width:2px;background:var(--red);box-shadow:0 0 14px var(--red),0 0 3px var(--red);transform:translateX(-1px)}
+  .needle::before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--red)}
+
+  .knob{width:84px;height:84px;border-radius:50%;cursor:grab;touch-action:none;position:relative;
+    background:radial-gradient(circle at 35% 30%,#4a3a2e,#1a130e 70%);border:1px solid var(--line);
+    box-shadow:0 8px 24px rgba(0,0,0,.6),inset 0 2px 3px rgba(255,255,255,.08)}
+  .knob:active{cursor:grabbing}
+  .knob .grip{position:absolute;inset:6px;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.06) 0 4deg,transparent 4deg 12deg)}
+  .knob .dot{position:absolute;top:10px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+
+  .presets{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px auto 0;max-width:1200px}
+  .preset{font:inherit;font-size:13px;background:#140f0b;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;display:flex;gap:8px;align-items:center}
+  .preset b{font-family:var(--mono);color:var(--amber-d);font-weight:400;direction:ltr}
+  .preset:hover,.preset.cur{color:var(--cream);border-color:var(--amber)}
+  .preset.cur b{color:var(--amber)}
+
+  /* ---------- intro hint ---------- */
+  .hint{position:fixed;z-index:7;left:50%;bottom:215px;transform:translateX(-50%);font-size:14px;color:var(--cream);
+    background:rgba(20,15,11,.9);border:1px solid var(--amber-d);padding:8px 16px;border-radius:999px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+  .hint.gone{opacity:0}
+
+  @media (max-width:760px){
+    header{padding:14px 16px}
+    .found span{display:none}
+    main{padding:0 16px}
+    .tuner{padding:10px 16px 14px}
+    .deck{grid-template-columns:1fr auto;gap:12px}
+    .band{grid-column:1/-1;grid-row:2;height:66px}
+    .readout{min-width:0}
+    .readout .f{font-size:26px}
+    .knob{width:62px;height:62px}
+    .lbl.odd{display:none}
+    .preset span{display:none}
+    .playlist li{grid-template-columns:28px 1fr 70px;}
+    .playlist .d{display:none}
+    .hint{bottom:275px;font-size:13px}
+    .eps{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){ .ep,.line{transition:none} }
+</style>
+</head>
+<body>
+<canvas id="noise"></canvas>
+<div class="glow"></div>
+<div class="crt"></div>
+
+<header>
+  <div class="brand"><span class="onair">ON AIR</span><span>زياد</span></div>
+  <div class="hdr-r">
+    <div class="found" title="المحطات اللي لقطتها"><span>لقطت</span><b id="foundN">0</b>/<b id="foundT">0</b><span id="dots"></span></div>
+    <button class="btn" id="sound" aria-pressed="false">🔇 الصوت</button>
+  </div>
+</header>
+
+<main id="screen" aria-live="polite">
+  <!-- ============================================================
+       كل محطة = قسم في البورتفوليو. غيّر data-freq عشان تغيّر مكانها على الموجة
+       (من 88 لـ 108). data-secret = محطة مخفية مش ظاهرة في الأزرار.
+       ============================================================ -->
+
+  <section class="station" data-freq="88.8" data-name="البداية">
+    <div class="kicker">FM 88.8 — WELCOME</div>
+    <h1>أهلاً، أنا <em>زياد</em>.<br>بعمل مواقع بتتحس.</h1>
+    <p class="lead">مطوّر واجهات ومصمم. البورتفوليو ده <b>مش صفحة بتعمل لها سكرول</b> — ده راديو.
+      دوّر المؤشر تحت، أو استخدم عجلة الماوس / الأسهم، والقط المحطات. كل محطة فيها حتة مني.</p>
+    <div class="chips"><span class="chip">Front-End</span><span class="chip">UI / UX</span><span class="chip">Motion</span><span class="chip">متاح للشغل</span></div>
+  </section>
+
+  <section class="station" data-freq="91.2" data-name="مين أنا">
+    <div class="kicker">FM 91.2 — ABOUT</div>
+    <h2>مين اللي بيذيع؟</h2>
+    <p class="lead">بحب الحاجات اللي ليها <b>إحساس</b>: الحركة الصغيرة لما تدوس على زرار، اللون اللي بيخليك تجوع وانت بتتفرج على موقع شوكولاتة،
+      والتفاصيل اللي محدش بياخد باله منها بس الكل بيحسها.</p>
+    <p class="lead" style="margin-top:12px">بشتغل من الفكرة للتصميم للكود، وبحب أبني تجارب <b>محدش يقدر ينساها</b> — زي إنك دلوقتي بتسمع بورتفوليو بدل ما تقراه.</p>
+  </section>
+
+  <section class="station" data-freq="93.6" data-name="البلاي ليست">
+    <div class="kicker">FM 93.6 — SKILLS PLAYLIST</div>
+    <h2>البلاي ليست بتاعتي</h2>
+    <ol class="playlist">
+      <li><span class="no">01</span><span class="n">JavaScript / TypeScript</span><span class="bar"><i style="--v:.92"></i></span><span class="d">4:52</span></li>
+      <li><span class="no">02</span><span class="n">React · Next.js · React Native</span><span class="bar"><i style="--v:.88"></i></span><span class="d">4:37</span></li>
+      <li><span class="no">03</span><span class="n">Node.js · Express · Socket.io</span><span class="bar"><i style="--v:.85"></i></span><span class="d">4:21</span></li>
+      <li><span class="no">04</span><span class="n">Python · Flask · Django</span><span class="bar"><i style="--v:.8"></i></span><span class="d">4:05</span></li>
+      <li><span class="no">05</span><span class="n">PostgreSQL · SQLite · Redis</span><span class="bar"><i style="--v:.78"></i></span><span class="d">3:58</span></li>
+      <li><span class="no">06</span><span class="n">Electron · C# / WPF</span><span class="bar"><i style="--v:.75"></i></span><span class="d">3:44</span></li>
+      <li><span class="no">07</span><span class="n">AI: TensorFlow · YOLO · Whisper</span><span class="bar"><i style="--v:.7"></i></span><span class="d">3:30</span></li>
+      <li><span class="no">08</span><span class="n">ESP32 · Arduino</span><span class="bar"><i style="--v:.72"></i></span><span class="d">3:21</span></li>
+      <li><span class="no">09</span><span class="n">Docker · Nginx · Cloudflare</span><span class="bar"><i style="--v:.65"></i></span><span class="d">3:02</span></li>
+    </ol>
+  </section>
+
+  <section class="station" data-freq="96.0" data-name="بالأرقام">
+    <div class="kicker">FM 96.0 — BY THE NUMBERS</div>
+    <h2>الإذاعة بالأرقام</h2>
+    <div class="stats">
+      <div><b data-count="18">18</b><span>مشروع حقيقي</span></div>
+      <div><b data-count="5">5</b><span>لغات برمجة</span></div>
+      <div><b data-count="4">4</b><span>منصات: ويب · ديسكتوب · موبايل · هاردوير</span></div>
+      <div><b data-count="3">3</b><span>أنظمة SaaS متعددة العملاء</span></div>
+    </div>
+    <p class="lead" style="margin-top:22px">من <b>نقطة بيع لكافيه</b> بتشتغل من غير نت، لـ<b>درون إنقاذ</b> بـ ESP32، لموديل ذكاء اصطناعي بيقرا <b>أشعة القلب</b>. دوّر لقدام عشان تسمع الحلقات.</p>
+  </section>
+
+  <section class="station" data-freq="98.4" data-name="ويب و SaaS">
+    <div class="kicker">FM 98.4 — WEB & SAAS</div>
+    <h2>حلقات الويب والـ SaaS</h2>
+    <div class="eps">
+      <div class="ep"><span class="ep-no">EP.01</span><h3>قريبلك + هلا — منصة خدمات وتوصيل</h3>
+        <p>منصة موحّدة للخدمات المحلية وتوصيل الطلبات: خرايط، شات لايف، ولوحة إدارة.</p>
+        <div class="stack"><i>Next.js</i><i>Express</i><i>Socket.io</i><i>PostgreSQL</i><i>Leaflet</i><i>Docker</i></div></div>
+      <div class="ep"><span class="ep-no">EP.02</span><h3>بيعلي — منصة مبيعات بالذكاء الاصطناعي</h3>
+        <p>منصة رسائل ومبيعات AI متعددة العملاء (multi-tenant): محادثات، طلبات، حملات وتحليلات.</p>
+        <div class="stack"><i>TypeScript</i><i>Turborepo</i><i>Drizzle</i><i>PostgreSQL</i><i>Redis</i></div></div>
+      <div class="ep"><span class="ep-no">EP.03</span><h3>الحِسبة SaaS — محاسبة سوق الخضار</h3>
+        <p>نظام محاسبي سحابي لمحلات الكمسيون، بعزل كامل لبيانات كل عميل ونسخ تجريبية أوتوماتيك.</p>
+        <div class="stack"><i>Django REST</i><i>React</i><i>Celery</i><i>Redis</i><i>PostgreSQL</i></div></div>
+      <div class="ep"><span class="ep-no">EP.04</span><h3>نظام ERP</h3>
+        <p>نظام موارد مؤسسة بباك إند منفصل وفرونت إند، متجهّز للنشر بـ Docker و Nginx.</p>
+        <div class="stack"><i>Python</i><i>Docker</i><i>Nginx</i></div></div>
+      <div class="ep"><span class="ep-no">EP.05</span><h3>تطبيق مشاوير (Ride-Hailing)</h3>
+        <p>باك إند لتطبيق طلب رحلات مع تتبع لحظي، وتطبيق للراكب.</p>
+        <div class="stack"><i>Express</i><i>MongoDB</i><i>Socket.io</i></div></div>
+      <div class="ep"><span class="ep-no">EP.06</span><h3>عروض المنتجات على واتساب</h3>
+        <p>سيستم للموظفين يبعت عروض المنتجات للعملاء (قطاعي / جملة) على واتساب حسب القسم.</p>
+        <div class="stack"><i>Flask</i><i>SQLAlchemy</i><i>Twilio</i></div></div>
+      <div class="ep"><span class="ep-no">EP.07</span><h3>StudyMate API</h3>
+        <p>API لتطبيق مذاكرة: مواد، تاسكات، جدول، متابعة تقدّم وتذكيرات — بـ JWT.</p>
+        <div class="stack"><i>Flask</i><i>JWT</i><i>SQLAlchemy</i></div></div>
+      <a class="ep"><span class="ep-no">EP.08 ↗</span><h3>Distingo — براند شوكولاتة</h3>
+        <p>لاندينج بيدج، أقسام، من نحن، تواصل وداشبورد — ريسبونسف ومرفوع على Cloudflare.</p>
+        <div class="stack"><i>HTML</i><i>CSS</i><i>JS</i><i>Cloudflare</i></div></a>
+      <div class="ep"><span class="ep-no">EP.09</span><h3>موقع عقارات</h3>
+        <p>واجهة موقع عقارات حديثة.</p>
+        <div class="stack"><i>Next.js</i><i>Tailwind</i></div></div>
+    </div>
+  </section>
+
+  <section class="station" data-freq="100.8" data-name="ديسكتوب وموبايل">
+    <div class="kicker">FM 100.8 — DESKTOP & MOBILE</div>
+    <h2>حلقات بتشتغل على جهازك</h2>
+    <div class="eps">
+      <div class="ep"><span class="ep-no">EP.10</span><h3>تقفيلة POS — نقطة بيع للكافيهات والمطاعم</h3>
+        <p>سيستم كاشير وإدارة كامل للكافيهات والمطاعم وقاعات البلايستيشن، بيشتغل <b>أوفلاين 100%</b>.</p>
+        <div class="stack"><i>Electron</i><i>React</i><i>Vite</i><i>SQLite</i></div></div>
+      <div class="ep"><span class="ep-no">EP.11</span><h3>تقفيلة موبايل</h3>
+        <p>أبلكيشن موبايل مكمّل للسيستم، فيه كاميرا وتخزين محلي وأنيميشن.</p>
+        <div class="stack"><i>React Native</i><i>Expo</i><i>Reanimated</i><i>SQLite</i></div></div>
+      <div class="ep"><span class="ep-no">EP.12</span><h3>البيان — إدارة سنتر تعليمي</h3>
+        <p>برنامج ديسكتوب لإدارة الطلاب والمدفوعات، معاه بوابة ويب للطلاب وسيرفر واتساب للإشعارات.</p>
+        <div class="stack"><i>C#</i><i>WPF</i><i>Node.js</i><i>WhatsApp API</i></div></div>
+      <div class="ep"><span class="ep-no">EP.13</span><h3>إدارة الاستوديوهات والإيجارات</h3>
+        <p>سيستم إيجارات بواجهة ويب ونسخة ديسكتوب، وتقدر تفتحه من الموبايل على نفس الشبكة.</p>
+        <div class="stack"><i>React</i><i>Tailwind</i><i>Node.js</i><i>Electron</i></div></div>
+    </div>
+  </section>
+
+  <section class="station" data-freq="103.2" data-name="ذكاء اصطناعي">
+    <div class="kicker">FM 103.2 — AI</div>
+    <h2>حلقات الذكاء الاصطناعي</h2>
+    <div class="eps">
+      <div class="ep"><span class="ep-no">EP.14</span><h3>Video Shorts Maker</h3>
+        <p>بياخد فيديو طويل ويطلّع منه Shorts لوحده: تفريغ صوت، اختيار اللقطات، وتتبع الوش عشان الكادر الطولي.</p>
+        <div class="stack"><i>Whisper</i><i>MediaPipe</i><i>MoviePy</i><i>PyTorch</i></div></div>
+      <div class="ep"><span class="ep-no">EP.15</span><h3>تحليل أشعة القلب</h3>
+        <p>موديل EfficientNet بيصنّف صور أشعة القلب، وعليه واجهة ويب بسيطة ترفع فيها الصورة.</p>
+        <div class="stack"><i>TensorFlow</i><i>Keras</i><i>Flask</i></div></div>
+      <div class="ep"><span class="ep-no">EP.16</span><h3>تحليل الخط اليدوي</h3>
+        <p>كشف وتحليل الخط اليدوي بموديل YOLO وواجهة ويب.</p>
+        <div class="stack"><i>YOLO</i><i>OpenCV</i><i>Flask</i></div></div>
+    </div>
+  </section>
+
+  <section class="station" data-freq="105.6" data-name="هاردوير">
+    <div class="kicker">FM 105.6 — HARDWARE</div>
+    <h2>حلقات ليها أسلاك</h2>
+    <div class="eps">
+      <div class="ep"><span class="ep-no">EP.17</span><h3>Savior — درون إنقاذ</h3>
+        <p>سيستم إنقاذ بدرون: ESP32 و Arduino مع GPS، وداشبورد لايف على سيرفر Node.js. اتقدّم في مسابقات علمية.</p>
+        <div class="stack"><i>ESP32</i><i>Arduino</i><i>GPS</i><i>Node.js</i></div></div>
+      <div class="ep"><span class="ep-no">EP.18</span><h3>كشف الحرايق · عربية RC · تراكر GPS</h3>
+        <p>مجموعة مشاريع إمبدد: حساس كشف حريق، عربية بتتحكم فيها لاسلكي بـ ESP32، وتتبع موقع بـ NEO GPS.</p>
+        <div class="stack"><i>C++</i><i>ESP32</i><i>Sensors</i></div></div>
+    </div>
+  </section>
+
+  <section class="station" data-freq="108.0" data-name="الخط مفتوح">
+    <div class="kicker">FM 108.0 — CONTACT</div>
+    <h2>الخط مفتوح.. كلّمني على الهوا</h2>
+    <p class="lead">عندك مشروع، فكرة مجنونة، أو عايز تقول أهلاً؟ أنا سامعك.</p>
+    <div class="lines">
+      <a class="line" href="mailto:zyad262006@gmail.com"><span>إيميل</span><small>zyad262006@gmail.com</small></a>
+      <a class="line" href="https://wa.me/201120829566" target="_blank" rel="noopener"><span>واتساب</span><small dir="ltr">0112 082 9566</small></a>
+      <a class="line" href="https://github.com/zyad630" target="_blank" rel="noopener"><span>GitHub</span><small>@zyad630</small></a>
+    </div>
+  </section>
+
+  <section class="station" data-freq="106.8" data-name="؟؟؟" data-secret>
+    <div class="kicker">FM 106.8 — ██ SECRET ██</div>
+    <h2>🎉 لقيت المحطة السرية!</h2>
+    <p class="lead">مفيش زرار بيوديك هنا، يعني إنت فضولي، وده بالظبط نوع الناس اللي بحب أشتغل معاهم.
+      <b>ابعتلي رسالة وقولي «106.8»</b> وهتعرف إني بحب التفاصيل زيك.</p>
+  </section>
+</main>
+
+<div class="tuner">
+  <div class="rds" aria-hidden="true"><span id="rds">RDS ▸ ZYAD FM ▸ 18 EPISODES ON AIR ▸ WEB · DESKTOP · MOBILE · AI · HARDWARE ▸ TUNE IN ▸</span></div>
+  <div class="deck">
+    <div class="readout">
+      <div class="f"><span id="freq">87.5</span><small>MHz FM</small></div>
+      <div class="meter" id="meter"></div>
+      <div class="s" id="status">بيدوّر...</div>
+    </div>
+    <div class="band" id="band" tabindex="0" role="slider" aria-label="مؤشر التردد" aria-valuemin="87.5" aria-valuemax="108.5">
+      <div class="needle" id="needle"></div>
+    </div>
+    <div class="knob" id="knob" aria-hidden="true"><div class="grip"></div><div class="dot"></div></div>
+  </div>
+  <div class="presets" id="presets"></div>
+</div>
+
+<div class="hint" id="hint">↔ اسحب المؤشر أو لف العجلة عشان تلقط المحطات</div>
+
+<script>
+(() => {
+  const MIN = 87.5, MAX = 108.5, LOCK_RANGE = 0.9;
+  const $ = s => document.querySelector(s);
+  const root = document.documentElement, body = document.body;
+  const band = $('#band'), needle = $('#needle'), knob = $('#knob');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const toPct = f => (f - MIN) / (MAX - MIN) * 100;
+
+  /* ---------- stations ---------- */
+  const stations = [...document.querySelectorAll('.station')].map(el => ({
+    el, f: parseFloat(el.dataset.freq), name: el.dataset.name,
+    secret: el.hasAttribute('data-secret'), found: false, texts: [],
+    tag: (el.querySelector('.kicker')?.textContent.split('—')[1] || '').trim()
+  }));
+  // remember original text of every text node so we can scramble/unscramble it
+  stations.forEach(s => {
+    const w = document.createTreeWalker(s.el, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) if (n.nodeValue.trim()) s.texts.push([n, n.nodeValue]);
+  });
+
+  /* ---------- build band ---------- */
+  for (let f = 88; f <= 108.0001; f += 0.2) {
+    const v = Math.round(f * 10) / 10, t = document.createElement('div');
+    t.className = 'tick' + (v % 2 === 0 ? ' big' : (Math.abs(v % 1) < .01 ? ' mid' : ''));
+    t.style.left = toPct(v) + '%'; band.appendChild(t);
+    if (v % 2 === 0) {
+      const l = document.createElement('div');
+      l.className = 'lbl' + (v % 4 ? ' odd' : ''); l.textContent = v; l.style.left = toPct(v) + '%';
+      band.appendChild(l);
+    }
+  }
+  stations.forEach(s => {
+    if (s.secret) return;
+    s.mark = document.createElement('div'); s.mark.className = 'mark';
+    s.mark.style.left = toPct(s.f) + '%'; band.appendChild(s.mark);
+  });
+  band.appendChild(needle);
+
+  const meter = $('#meter');
+  for (let i = 0; i < 10; i++) { const b = document.createElement('i'); b.style.height = (5 + i * 1.4) + 'px'; meter.appendChild(b); }
+  const bars = [...meter.children];
+
+  const presets = $('#presets');
+  stations.filter(s => !s.secret).forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'preset'; b.innerHTML = `<b>${s.f.toFixed(1)}</b><span>${s.name}</span>`;
+    b.onclick = () => tuneTo(s.f, true); s.btn = b; presets.appendChild(b);
+  });
+
+  $('#foundT').textContent = stations.length;
+  const dots = $('#dots');
+  stations.forEach(s => { s.dot = document.createElement('i'); dots.appendChild(s.dot); });
+
+  /* ---------- tuning state ---------- */
+  let cur = MIN, target = MIN, ease = 0.04, lastInput = 0, signal = 0, active = null, wasLocked = false;
+  function tuneTo(f, slow) { target = clamp(f, MIN, MAX); ease = slow ? 0.06 : 0.18; lastInput = performance.now(); hideHint(); }
+  function nudge(d) { tuneTo(target + d, false); }
+  let hintGone = false;
+  function hideHint() { if (!hintGone && performance.now() > 2500) { hintGone = true; $('#hint').classList.add('gone'); } }
+
+  // drag on band
+  const fFromX = x => { const r = band.getBoundingClientRect(); return MIN + clamp((x - r.left) / r.width, 0, 1) * (MAX - MIN); };
+  band.addEventListener('pointerdown', e => {
+    band.setPointerCapture(e.pointerId); tuneTo(fFromX(e.clientX));
+    const mv = ev => tuneTo(fFromX(ev.clientX));
+    const up = () => { band.removeEventListener('pointermove', mv); band.removeEventListener('pointerup', up); };
+    band.addEventListener('pointermove', mv); band.addEventListener('pointerup', up);
+  });
+  // rotate the knob
+  knob.addEventListener('pointerdown', e => {
+    knob.setPointerCapture(e.pointerId);
+    const r = knob.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let a0 = Math.atan2(e.clientY - cy, e.clientX - cx);
+    const mv = ev => {
+      const a = Math.atan2(ev.clientY - cy, ev.clientX - cx);
+      let d = a - a0; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+      a0 = a; nudge(d * 1.6);
+    };
+    const up = () => { knob.removeEventListener('pointermove', mv); knob.removeEventListener('pointerup', up); };
+    knob.addEventListener('pointermove', mv); knob.addEventListener('pointerup', up);
+  });
+  // wheel anywhere (except when scrolling long station content)
+  window.addEventListener('wheel', e => {
+    // inside a long station: scroll it first, tune only once you hit its top/bottom edge
+    const st = e.target.closest('.station');
+    if (st && !e.shiftKey && st.scrollHeight > st.clientHeight + 4) {
+      const atTop = st.scrollTop <= 0, atEnd = st.scrollTop + st.clientHeight >= st.scrollHeight - 2;
+      if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atTop)) return;
+    }
+    e.preventDefault(); nudge(-(e.deltaY || e.deltaX) * 0.004);
+  }, { passive: false });
+  // keyboard
+  window.addEventListener('keydown', e => {
+    const k = e.key;
+    if (k === 'ArrowLeft' || k === 'ArrowDown') { nudge(-0.1); e.preventDefault(); }
+    else if (k === 'ArrowRight' || k === 'ArrowUp') { nudge(0.1); e.preventDefault(); }
+    else if (/^[1-9]$/.test(k)) { const s = stations.filter(s => !s.secret)[+k - 1]; if (s) tuneTo(s.f, true); }
+  });
+
+  /* ---------- static noise canvas ---------- */
+  const cv = $('#noise'), ctx = cv.getContext('2d');
+  let img;
+  function resize() { cv.width = Math.ceil(innerWidth / 3); cv.height = Math.ceil(innerHeight / 3); img = ctx.createImageData(cv.width, cv.height); }
+  addEventListener('resize', resize); resize();
+  function drawNoise(amount) {
+    const d = img.data, a = 255 * (0.05 + amount * 0.55);
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.random() * 255 | 0;
+      d[i] = v; d[i + 1] = v * .92; d[i + 2] = v * .82; d[i + 3] = a;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  /* ---------- scramble text by signal ---------- */
+  const GLYPHS = '█▓▒░#%&@*?!/\\<>~^ابتثجحخدذرزسشصضطظعغفقكلمنهوي0123456789';
+  function scramble(s, ratio) {
+    for (const [node, orig] of s.texts) {
+      if (ratio < 0.02) { if (node.nodeValue !== orig) node.nodeValue = orig; continue; }
+      let out = '';
+      for (const ch of orig) out += (ch !== ' ' && ch !== '\n' && Math.random() < ratio) ? GLYPHS[Math.random() * GLYPHS.length | 0] : ch;
+      node.nodeValue = out;
+    }
+  }
+
+  /* ---------- audio (optional) ---------- */
+  let actx, noiseGain, soundOn = false;
+  function initAudio() {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    const buf = actx.createBuffer(1, actx.sampleRate * 2, actx.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2200; bp.Q.value = .6;
+    noiseGain = actx.createGain(); noiseGain.gain.value = 0;
+    src.connect(bp).connect(noiseGain).connect(actx.destination); src.start();
+  }
+  function blip() {
+    if (!soundOn) return;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(880, actx.currentTime); o.frequency.exponentialRampToValueAtTime(1320, actx.currentTime + .08);
+    g.gain.setValueAtTime(.08, actx.currentTime); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + .25);
+    o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + .3);
+  }
+  $('#sound').onclick = e => {
+    if (!actx) initAudio(); soundOn = !soundOn; actx.resume();
+    e.currentTarget.textContent = soundOn ? '🔊 الصوت' : '🔇 الصوت';
+    e.currentTarget.setAttribute('aria-pressed', soundOn);
+  };
+
+  /* ---------- main loop ---------- */
+  let lastScr = 0, lockedAt = 0;
+  function frame(now) {
+    // magnetic snap to a nearby station once the user lets go
+    if (now - lastInput > 450) {
+      const near = stations.reduce((a, s) => Math.abs(s.f - target) < Math.abs(a.f - target) ? s : a);
+      if (Math.abs(near.f - target) < LOCK_RANGE && Math.abs(near.f - target) > .001) { target = near.f; ease = .08; }
+    }
+    cur += (target - cur) * ease;
+    if (Math.abs(target - cur) < .0005) cur = target;
+
+    const near = stations.reduce((a, s) => Math.abs(s.f - cur) < Math.abs(a.f - cur) ? s : a);
+    const d = Math.abs(near.f - cur);
+    let raw = clamp(1 - d / LOCK_RANGE, 0, 1);
+    signal = raw * raw * (3 - 2 * raw); // smoothstep
+    root.style.setProperty('--sig', signal.toFixed(3));
+
+    if (active !== near) {
+      if (active) { active.el.classList.remove('active'); active.el.style.opacity = 0; scramble(active, 0); }
+      active = near; active.el.classList.add('active'); active.el.scrollTop = 0;
+    }
+    const jitter = (1 - signal) * 10;
+    active.el.style.opacity = signal < .03 ? 0 : (.15 + signal * .85).toFixed(3);
+    active.el.style.filter = signal > .98 ? 'none' : `blur(${((1 - signal) * 6).toFixed(2)}px)`;
+    active.el.style.transform = signal > .98 ? 'none' : `translate(${(Math.random() - .5) * jitter}px,${(Math.random() - .5) * jitter * .3}px)`;
+    if (now - lastScr > 55) { scramble(active, Math.pow(1 - signal, 1.3)); lastScr = now; }
+
+    const locked = signal > .97;
+    body.classList.toggle('locked', locked);
+    if (locked && !wasLocked) { blip(); lockedAt = now;
+      $('#rds').textContent = `RDS ▸ FM ${near.f.toFixed(1)} ▸ ${near.tag} ▸ NOW ON AIR ▸ ZYAD FM ▸`; }
+    // a station only counts as "found" after you stay on it a moment (no credit for sweeping past)
+    if (locked && now - lockedAt > 400) {
+      if (!near.found) { near.found = true; near.dot.classList.add('on'); near.mark && near.mark.classList.add('found');
+        $('#foundN').textContent = stations.filter(s => s.found).length; }
+    }
+    wasLocked = locked;
+
+    $('#freq').textContent = cur.toFixed(1);
+    $('#status').textContent = locked ? '● ' + near.name : signal > .35 ? 'بيلقط إشارة...' : 'ستاتيك... دوّر';
+    bars.forEach((b, i) => b.classList.toggle('on', i < Math.round(signal * 10)));
+    needle.style.left = toPct(cur) + '%';
+    knob.style.transform = `rotate(${(cur - MIN) * 34}deg)`;
+    band.setAttribute('aria-valuenow', cur.toFixed(1));
+    stations.forEach(s => s.btn && s.btn.classList.toggle('cur', locked && s === near));
+
+    drawNoise(1 - signal);
+    if (noiseGain) noiseGain.gain.setTargetAtTime(soundOn ? (1 - signal) * .18 : 0, actx.currentTime, .05);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // intro: sweep through static and lock onto the first station
+  setTimeout(() => { target = stations[0].f; ease = .025; }, 900);
+  setTimeout(() => { if (!hintGone) { hintGone = true; $('#hint').classList.add('gone'); } }, 9000);
+})();
+</script>
+</body>
+</html>

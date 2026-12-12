@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script>if(new URLSearchParams(location.search).get('lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}</script>
+<link rel="alternate" hreflang="ar" href="index.html"><link rel="alternate" hreflang="en" href="index.html?lang=en">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زياد محمود | مطوّر Full-Stack</title>
+<meta name="description" content="زياد محمود، مطوّر Full-Stack: منصات ويب وSaaS، برامج ديسكتوب، أبلكيشنات موبايل، ذكاء اصطناعي وهاردوير. شوف مشاريعي اللايف وكلّمني.">
+<meta name="author" content="زياد محمود">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5a1f'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23140700'%3E%D8%B2%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="زياد محمود | مطوّر Full-Stack">
+<meta property="og:description" content="منصات ويب، برامج ديسكتوب، أبلكيشنات وذكاء اصطناعي. مواقع لعملاء حقيقيين.">
+<meta property="og:image" content="https://zyad630.github.io/og.jpg">
+<meta property="og:url" content="https://zyad630.github.io/">
+<link rel="canonical" href="https://zyad630.github.io/">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="زياد محمود | مطوّر Full-Stack">
+<meta name="twitter:image" content="https://zyad630.github.io/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"زياد محمود","jobTitle":"Full-Stack Developer","knowsAbout":["React","Next.js","Node.js","Django","Electron","React Native","AI","ESP32"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0b0a; --bg2:#141210; --card:#181614; --line:rgba(241,236,228,.1);
+    --text:#f1ece4; --muted:#9d958a; --acc:#ff5a1f; --acc2:#ffb199;
+    --ar:'Alexandria',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  html,body{overflow-x:clip}
+  body{background:var(--bg);color:var(--text);font-family:var(--ar);line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--acc);color:#fff}
+  .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+  .mono{font-family:var(--mono)}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:var(--acc);direction:ltr;text-align:right;display:block}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;top:0;inset-inline:0;z-index:50;mix-blend-mode:difference}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:76px}
+  .logo{font-weight:800;font-size:18px;color:#fff}
+  .nav nav{display:flex;gap:26px}
+  .nav nav a{font-size:14px;color:#fff;position:relative}
+  .nav nav a::after{content:"";position:absolute;bottom:-4px;right:0;width:0;height:1.5px;background:#fff;transition:width .3s}
+  .nav nav a:hover::after{width:100%}
+  .lang{order:9;background:none;border:1px solid #fff;color:#fff;border-radius:999px;padding:1px 12px;font-size:12.5px;font-family:var(--mono);line-height:1.8;transition:background .25s,color .25s}
+  .lang:hover{background:#fff;color:#000}
+  html[dir=ltr] .eyebrow, html[dir=ltr] .case dt, html[dir=ltr] .cv .st{text-align:left}
+  html[dir=ltr] .chips, html[dir=ltr] .sk ul{justify-content:flex-start}
+  html[dir=ltr] .hero .name{letter-spacing:-4px;font-size:clamp(60px,15.5vw,230px)}
+  .progress{position:fixed;top:0;right:0;height:3px;width:100%;background:var(--acc);transform-origin:right;transform:scaleX(0);z-index:60}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+  .hero .sun{position:absolute;width:min(62vh,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a5c,var(--acc) 55%,#c2370a);
+    bottom:12vh;left:50%;translate:-50% 0;box-shadow:0 0 120px rgba(255,90,31,.35)}
+  .hero .name{position:absolute;top:50%;left:0;right:0;translate:0 -80%;text-align:center;font-weight:900;line-height:.95;
+    font-size:clamp(72px,17vw,250px);letter-spacing:-2px;white-space:nowrap;pointer-events:none}
+  .hero .name .ln{display:block;overflow:hidden;padding-bottom:.06em}
+  .hero .name .ln span{display:inline-block}
+  .hero .name .outline{color:transparent;-webkit-text-stroke:2px var(--text)}
+  .hero .me{position:relative;z-index:3;height:78vh;max-height:800px;width:auto;object-fit:contain;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+  .hero .me.fallback{height:58vh;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:999px 999px 24px 24px;margin-bottom:12vh}
+  .hero .shade{position:absolute;inset:auto 0 0 0;height:28vh;background:linear-gradient(transparent,var(--bg));z-index:4}
+  .hero .meta{position:absolute;z-index:5;bottom:34px;inset-inline:0}
+  .hero .meta .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px}
+  .hero .intro{max-width:340px;font-size:15px;color:var(--muted)}
+  .hero .intro b{color:var(--text)}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:rgba(12,11,10,.5);backdrop-filter:blur(8px)}
+  .avail i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+  .scroll-cue{font-family:var(--mono);font-size:12px;color:var(--muted);writing-mode:vertical-rl;display:flex;align-items:center;gap:10px}
+  .scroll-cue::after{content:"";width:1px;height:50px;background:linear-gradient(var(--muted),transparent)}
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--acc);color:#140700;overflow:hidden;padding:18px 0;rotate:-2deg;margin:40px -20px;direction:ltr}
+  .marquee .track{display:flex;width:max-content;animation:mq 30s linear infinite}
+  .marquee span{font-weight:800;font-size:clamp(22px,3vw,34px);white-space:nowrap;padding-inline:28px;display:flex;align-items:center;gap:56px}
+  .marquee span::after{content:"✺"}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- statement ---------- */
+  .statement{padding:150px 0 120px}
+  .statement p{font-size:clamp(28px,4.2vw,58px);font-weight:600;line-height:1.45;max-width:20ch}
+  .statement .w{opacity:.15;transition:none}
+  .statement em{font-style:normal;color:var(--acc)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:80px}
+  .stats div{background:var(--bg);padding:28px 26px}
+  .stats b{display:block;font-size:clamp(40px,5vw,64px);font-weight:800;line-height:1}
+  .stats span{color:var(--muted);font-size:14px}
+
+  /* ---------- featured case studies ---------- */
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:60px}
+  .sec-head h2{font-size:clamp(40px,7vw,96px);font-weight:900;line-height:1}
+  .sec-head p{color:var(--muted);max-width:36ch}
+  .case{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;padding:90px 0;border-top:1px solid var(--line)}
+  .case:nth-child(even) .shot-col{order:-1}
+  .case .num{font-family:var(--mono);font-size:14px;color:var(--acc)}
+  .case h3{font-size:clamp(32px,4vw,54px);font-weight:900;line-height:1.1;margin:10px 0 6px}
+  .case .tagline{color:var(--acc2);font-size:17px;margin-bottom:24px}
+  .case dl{display:grid;gap:16px}
+  .case dt{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:1.5px;direction:ltr;text-align:right}
+  .case dd{font-size:16px;color:#d8d1c6;line-height:1.85}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px;direction:ltr;justify-content:flex-end}
+  .chips i{font-style:normal;font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#cfc7bb}
+  .browser{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+  .browser .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);direction:ltr}
+  .browser .bar i{width:11px;height:11px;border-radius:50%;background:#3a3631}
+  .browser .bar i:nth-child(1){background:#ff5f57}.browser .bar i:nth-child(2){background:#febc2e}.browser .bar i:nth-child(3){background:#28c840}
+  .browser .bar span{flex:1;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:40px}
+  .browser .view{overflow:hidden;aspect-ratio:16/10}
+  .browser .view img{width:100%;height:115%;object-fit:cover;object-position:top}
+  .browser.square .view{aspect-ratio:16/10;background:#fbf4ea}
+  .browser.square .view img{object-fit:contain;height:100%}
+  .facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 24px}
+  .facts li{background:var(--bg);padding:12px 14px}
+  .facts b{display:block;font-size:20px;font-weight:800;color:var(--text);line-height:1.2}
+  .facts span{font-size:12.5px;color:var(--muted)}
+  .clients{padding:10px 0 70px;overflow:hidden}
+  .clients .eyebrow{margin-bottom:22px}
+  .clients .row{display:flex;width:max-content;animation:mq 45s linear infinite;direction:ltr}
+  .clients:hover .row{animation-play-state:paused}
+  .clients .row span{font-size:clamp(30px,4.5vw,60px);font-weight:900;white-space:nowrap;padding-inline:34px;color:transparent;-webkit-text-stroke:1.2px rgba(241,236,228,.35);transition:color .3s,-webkit-text-stroke-color .3s}
+  .clients .row span:hover{color:var(--acc);-webkit-text-stroke-color:var(--acc)}
+  .clients .row i{font-style:normal;color:var(--acc);font-size:24px;align-self:center}
+  /* laptop + phone mockups for the featured cases */
+  .case .shot-col{position:relative;padding-bottom:20px}
+  .case .shot-col::after{content:"";position:absolute;bottom:0;left:-5%;right:-5%;height:20px;border-radius:2px 2px 16px 16px;
+    background:linear-gradient(#3b3733,#1c1a18 60%,#0f0e0d);box-shadow:0 20px 40px -10px rgba(0,0,0,.7)}
+  .case .shot-col::before{content:"";position:absolute;bottom:13px;left:50%;translate:-50% 0;width:16%;height:6px;border-radius:0 0 8px 8px;background:#0f0e0d;z-index:2}
+  .case .browser{border:10px solid #1e1c1a;border-bottom-width:14px;border-radius:18px 18px 4px 4px;box-shadow:0 0 0 1px #3a3631,0 40px 80px -30px rgba(0,0,0,.8)}
+  .phone{position:absolute;z-index:3;inset-inline-end:-7%;bottom:-24px;width:25%;aspect-ratio:390/844;border:7px solid #111;border-radius:30px;overflow:hidden;background:#000;
+    box-shadow:0 0 0 1px #3a3631,0 30px 60px -10px rgba(0,0,0,.85)}
+  .case:nth-child(even) .phone{inset-inline-end:auto;inset-inline-start:-7%}
+  .phone::before{content:"";position:absolute;top:6px;left:50%;translate:-50% 0;width:32%;height:14px;border-radius:999px;background:#000;z-index:2}
+  .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .award{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:#ffd5c4;background:rgba(255,90,31,.12);border:1px solid rgba(255,90,31,.35);padding:6px 14px;border-radius:999px}
+
+  /* ---------- horizontal gallery ---------- */
+  .more{position:relative;overflow:hidden;padding:90px 0 60px}
+  .more .head{margin-bottom:28px}
+  .hscroll{display:flex;gap:22px;width:max-content;padding-inline:24px}
+  .pcard{width:min(520px,82vw);flex:none;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .4s}
+  .pcard:hover{border-color:var(--acc);transform:translateY(-8px)}
+  .pcard .thumb{height:clamp(190px,30vh,280px);display:block;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 15%,var(--c,#ff5a1f) 0,transparent 60%),#100f0d}
+  .pcard .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+  .pcard:hover .thumb img{transform:scale(1.06)}
+  .pcard .thumb .ic{position:absolute;inset:0;display:grid;place-items:center;font-size:64px}
+  .pcard .thumb .tag{position:absolute;top:14px;right:14px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+  .pcard .b{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column}
+  .pcard h4{font-size:20px;margin-bottom:6px}
+  .pcard p{color:var(--muted);font-size:14.5px;flex:1}
+  .pcard .chips{margin-top:14px}
+  .pcard a.go{margin-top:14px;color:var(--acc);font-weight:600;font-size:14px}
+
+  /* swipe mode (touch screens / small widths): native horizontal scroll + arrows */
+  .more.swipe .viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+  .more.swipe .viewport::-webkit-scrollbar{display:none}
+  .more.swipe .pcard{scroll-snap-align:center}
+  .garrows{display:none;justify-content:flex-start;gap:10px;margin-top:26px}
+  .more.swipe .garrows{display:flex}
+  .ga{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;transition:background .25s,border-color .25s,opacity .25s}
+  .ga:hover{background:var(--acc);border-color:var(--acc);color:#140700}
+  .ga:disabled{opacity:.3;pointer-events:none}
+  /* visit links */
+  .golive{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 22px;border-radius:999px;background:var(--acc);color:#140700;font-weight:700;font-size:14px;transition:background .25s}
+  .golive:hover{background:var(--text)}
+  a.browser{display:block;transition:transform .4s}
+  a.browser:hover{transform:translateY(-6px)}
+  /* tall screenshots scroll inside the frame on hover */
+  .pcard .thumb.tall img{position:absolute;inset:0 0 auto 0;height:auto;object-fit:initial;transition:transform 6s cubic-bezier(.45,0,.55,1)}
+  .pcard:hover .thumb.tall img{transform:translateY(calc(-100% + clamp(190px,30vh,280px)))}
+  .thumb .hint{display:none;position:absolute;bottom:14px;left:14px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);transition:opacity .3s}
+  @media (hover:hover){.thumb.tall .hint{display:block}.pcard:hover .hint{opacity:0}}
+  /* CV-style list of the remaining projects */
+  .others{padding:40px 0 110px}
+  .cv{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--line);margin-top:10px}
+  .cv .row{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+  .cv .row:hover{padding-inline-start:10px}
+  .cv .n{grid-row:span 3;font-family:var(--mono);color:var(--acc);font-size:13px;padding-top:4px}
+  .cv h4{font-size:19px}
+  .cv p{color:var(--muted);font-size:14.5px}
+  .cv .st{font-family:var(--mono);font-size:12px;color:#8d857a;direction:ltr;text-align:right}
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+  .sk{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg2)}
+  .sk h5{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .sk ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:flex-end}
+  .sk li{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.04);color:#cfc7bb}
+
+  /* ---------- contact ---------- */
+  .contact{padding:140px 0 100px;text-align:center;position:relative;overflow:hidden}
+  .contact .big{font-size:clamp(60px,14vw,210px);font-weight:900;line-height:1;letter-spacing:-2px}
+  .contact .big span{color:var(--acc)}
+  .contact p{color:var(--muted);margin:20px auto 40px;max-width:44ch;font-size:17px}
+  .clinks{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;border:1px solid var(--line);font-weight:600;transition:background .25s,color .25s,border-color .25s}
+  .btn:hover{border-color:var(--text)}
+  .btn.main{background:var(--acc);border-color:var(--acc);color:#140700}
+  .btn.main:hover{background:var(--text);border-color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a:hover{color:var(--text)}
+
+  /* custom cursor (mouse devices only, enabled from JS) */
+  html.has-cursor, html.has-cursor *{cursor:none!important}
+  .cursor{position:fixed;top:0;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--acc);pointer-events:none;z-index:150;
+    display:grid;place-items:center;opacity:0;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s,opacity .3s;border:1.5px solid transparent}
+  .cursor span{font-size:14px;font-weight:700;color:#140700;opacity:0;transition:opacity .2s;white-space:nowrap}
+  .cursor.on{opacity:1}
+  .cursor.link{width:44px;height:44px;margin:-22px 0 0 -22px;background:transparent;border-color:var(--acc)}
+  .cursor.big{width:104px;height:104px;margin:-52px 0 0 -52px;background:var(--acc);border-color:var(--acc)}
+  .cursor.big span{opacity:1}
+
+  /* intro loader: name fills with orange, a terminal boots, then a dot floods the screen and lands as the hero sun */
+  .loader{position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--text);overflow:hidden;cursor:pointer}
+  .loader .ltop{position:absolute;top:28px;inset-inline:5vw;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--muted);direction:ltr}
+  .loader .lname{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;white-space:nowrap;line-height:1;
+    font-size:clamp(54px,13vw,210px);letter-spacing:-2px;color:transparent;
+    background:linear-gradient(to top,var(--acc) var(--p,0%),rgba(241,236,228,.07) var(--p,0%));-webkit-background-clip:text;background-clip:text}
+  .loader .lbottom{position:absolute;bottom:30px;inset-inline:5vw;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;direction:ltr}
+  .loader .lterm{font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--muted);min-height:7.6em;white-space:pre}
+  .loader .lterm em{font-style:normal;color:var(--acc)}
+  .loader b{font-family:var(--mono);font-weight:600;font-size:clamp(46px,7vw,96px);line-height:.8;color:var(--text)}
+  .loader b small{font-size:.35em;color:var(--acc);margin-inline-start:4px}
+  .loader .lcore{position:fixed;left:50%;top:50%;width:14px;height:14px;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#ff8a5c,var(--acc) 55%,#c2370a);box-shadow:0 0 120px rgba(255,90,31,.35);scale:0}
+  html[dir=ltr] .loader .lname{font-size:clamp(54px,10vw,170px)}
+  @media (max-width:560px){.loader .lterm{font-size:10.5px}.loader .ltop{font-size:10px}
+    .loader .lname{white-space:normal;text-align:center;font-size:21vw;line-height:1.05;padding-inline:6vw;align-content:center}
+    html[dir=ltr] .loader .lname{font-size:16vw}}
+
+  @media (max-width:900px){
+    .nav nav a:not(:last-child){display:none}
+    .hero .name{top:21%;translate:0 -50%}
+    .hero .me{height:66vh}
+    .hero .sun{bottom:16vh}
+    .hero .intro{display:none}
+    .scroll-cue{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .case{grid-template-columns:1fr;gap:30px;padding:60px 0}
+    .case:nth-child(even) .shot-col{order:0}
+    .case .shot-col{order:-1}
+    .case:nth-child(even) .phone{inset-inline-start:auto;inset-inline-end:-2%}
+    .phone{inset-inline-end:-2%;width:28%;border-width:5px;border-radius:22px}
+    .facts li{padding:10px}
+    .facts b{font-size:15px}
+    .facts span{font-size:11.5px;line-height:1.4;display:block}
+    .case .browser{border-width:6px;border-bottom-width:9px}
+    .skills{grid-template-columns:1fr 1fr}
+    .cv{grid-template-columns:1fr}
+    .pcard .thumb{height:220px}
+    .pcard:hover .thumb.tall img{transform:translateY(calc(-100% + 220px))}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 32px)}
+    .skills{grid-template-columns:1fr}
+    .statement{padding:100px 0 80px}
+  }
+</style>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true"><div class="ltop"><span>ZYAD MAHMOUD ✺</span><span>PORTFOLIO</span></div><div class="lname" id="lname">زياد محمود</div><div class="lbottom"><div class="lterm" id="lterm"></div><b id="lcount">000<small>%</small></b></div><i class="lcore" id="lcore"></i></div>
+<div class="cursor" id="cursor"><span></span></div>
+<div class="grain"></div>
+<div class="progress" id="progress"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">زياد محمود ✺</a>
+    <nav>
+      <button class="lang" id="langBtn" type="button">EN</button>
+      <a href="#work">الشغل</a>
+      <a href="#more">أحدث الأعمال</a>
+      <a href="#skills">المهارات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="sun" id="sun"></div>
+    <h1 class="name" id="name" aria-label="زياد محمود">
+      <span class="ln"><span>زياد</span></span>
+      <span class="ln"><span class="outline">محمود</span></span>
+    </h1>
+    <img class="me" id="me" src="me-cut.webp" alt="زياد محمود" fetchpriority="high" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='me-cut.png'}else{this.onerror=null;this.src='me.jpg';this.classList.add('fallback')}">
+    <div class="shade"></div>
+    <div class="meta">
+      <div class="wrap">
+        <p class="intro" id="intro"><span class="avail"><i></i>متاح لمشاريع جديدة</span><br><br>مطوّر <b>Full-Stack</b> بيبني مواقع وبرامج وأبلكيشنات وموديلات ذكاء اصطناعي، ولو احتاج الأمر، <b>هاردوير</b>.</p>
+        <div class="scroll-cue">SCROLL</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="track">
+    <span>ويب و SaaS</span><span>برامج ديسكتوب</span><span>أبلكيشنات موبايل</span><span>ذكاء اصطناعي</span><span>ESP32 و Arduino</span><span>UI / UX</span>
+    <span>ويب و SaaS</span><span>برامج ديسكتوب</span><span>أبلكيشنات موبايل</span><span>ذكاء اصطناعي</span><span>ESP32 و Arduino</span><span>UI / UX</span>
+  </div></div>
+
+  <!-- ================= STATEMENT ================= -->
+  <section class="statement">
+    <div class="wrap">
+      <span class="eyebrow">ABOUT</span>
+      <p id="statement">أنا مش بكتب كود وخلاص. بمسك الفكرة من أولها: <em>التصميم</em>، الفرونت، الباك، الداتابيز، والنشر. وبسلّمها <em>منتج شغال</em> عند ناس حقيقية.</p>
+      <div class="stats">
+        <div><b data-n="20">20</b><span>مشروع حقيقي</span></div>
+        <div><b data-n="4">4</b><span>منصات مختلفة</span></div>
+        <div><b data-n="5">5</b><span>لغات برمجة</span></div>
+        <div><b data-n="6">6</b><span>مواقع لعملاء</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLIENTS / PRODUCTS STRIP ================= -->
+  <section class="clients" aria-label="مشاريع ومنصات">
+    <div class="wrap"><span class="eyebrow">BUILT FOR · اتبنى على إيدي</span></div>
+    <div class="row"><span>قريبلك</span><i>✺</i><span>البيان</span><i>✺</i><span>تراست</span><i>✺</i><span>منصة أ. أمينة</span><i>✺</i><span>CyberAfrin</span><i>✺</i><span>العربي للمحاسبة</span><i>✺</i><span>بيعلي</span><i>✺</i><span>حصاد</span><i>✺</i><span>تقفيلة</span><i>✺</i><span>Distingo</span><i>✺</i><span>قريبلك</span><i>✺</i><span>البيان</span><i>✺</i><span>تراست</span><i>✺</i><span>منصة أ. أمينة</span><i>✺</i><span>CyberAfrin</span><i>✺</i><span>العربي للمحاسبة</span><i>✺</i><span>بيعلي</span><i>✺</i><span>حصاد</span><i>✺</i><span>تقفيلة</span><i>✺</i><span>Distingo</span><i>✺</i></div>
+  </section>
+
+  <!-- ================= FEATURED WORK ================= -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>شغل<br>مختار</h2>
+        <p>مشاريع بتلخّص طريقتي: مشكلة حقيقية، حل كامل من الأول للآخر، ومستخدمين بيستعملوه فعلاً.</p>
+      </div>
+
+      <div id="cases">
+        <article class="case">
+          <div class="txt">
+            <span class="num">01 / منصة ويب</span>
+            <h3>قريبلك</h3>
+            <div class="tagline">المنصة الأكبر للخدمات في أسيوط الجديدة: +1000 مستخدم</div>
+            <ul class="facts"><li><b>+1000</b><span>مستخدم على المنصة</span></li><li><b>لحظي</b><span>تتبع الطلبات</span></li><li><b>Full-Stack</b><span>من التصميم للنشر</span></li></ul>
+            <dl>
+              <div><dt>THE PROBLEM</dt><dd>عشان تلاقي سباك أو كهربائي أو مطعم أو سكن طلاب في المدينة كان لازم تسأل الناس، ومفيش مكان واحد موثوق.</dd></div>
+              <div><dt>WHAT I BUILT</dt><dd>منصة فيها كل خدمات المدينة: بحث ومقارنة وطلب، تقييمات حقيقية، شحن كروت، توصيل مشاوير وطرود بمندوب، وتتبع للطلب لحظة بلحظة.</dd></div>
+            </dl>
+            <div class="chips"><i>Next.js</i><i>Express</i><i>Socket.io</i><i>PostgreSQL</i><i>Leaflet</i><i>Docker</i></div>
+            <a class="golive" href="https://www.qareeblak.com/" target="_blank" rel="noopener">زور الموقع ↗</a>
+          </div>
+          <div class="shot-col"><a class="browser" href="https://www.qareeblak.com/" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>qareeblak.com</span></div><div class="view"><img src="shots/qareeblak.webp" alt="منصة قريبلك" loading="lazy"></div></a><div class="phone"><img src="shots/qareeblak-m.webp" alt="قريبلك على الموبايل" loading="lazy"></div></div>
+        </article>
+
+        <article class="case">
+          <div class="txt">
+            <span class="num">02 / ديسكتوب + ويب</span>
+            <h3>البيان</h3>
+            <div class="tagline">نظام إدارة كامل لمركز تدريب معتمد</div>
+            <ul class="facts"><li><b>3</b><span>منتجات مترابطة</span></li><li><b>آلاف</b><span>طالب على السيستم</span></li><li><b>Auto</b><span>إشعارات واتساب</span></li></ul>
+            <dl>
+              <div><dt>THE PROBLEM</dt><dd>مركز تدريب فيه آلاف الطلاب وفروع ودبلومات، والإدارة والمدفوعات والتواصل مع الطلاب كانوا ورق وواتساب يدوي.</dd></div>
+              <div><dt>WHAT I BUILT</dt><dd>برنامج ديسكتوب لإدارة الطلاب والمدفوعات والإيصالات، وموقع وبوابة ويب للطلاب، وسيرفر واتساب بيبعت إشعارات أوتوماتيك.</dd></div>
+            </dl>
+            <div class="chips"><i>C#</i><i>WPF</i><i>Node.js</i><i>WhatsApp API</i><i>Nginx</i></div>
+          </div>
+          <div class="shot-col"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>albayan · landing</span></div><div class="view"><img src="shots/bayan.webp" alt="موقع البيان" loading="lazy"></div></div><div class="phone"><img src="shots/bayan-m.webp" alt="البيان على الموبايل" loading="lazy"></div></div>
+        </article>
+
+        <article class="case">
+          <div class="txt">
+            <span class="num">03 / ديسكتوب + موبايل</span>
+            <h3>تقفيلة POS</h3>
+            <div class="tagline">كاشير للكافيهات والمطاعم بيشتغل من غير نت</div>
+            <ul class="facts"><li><b>100%</b><span>أوفلاين</span></li><li><b>3</b><span>شيفتات على 24 ساعة</span></li><li><b>2</b><span>ديسكتوب + موبايل</span></li></ul>
+            <dl>
+              <div><dt>THE PROBLEM</dt><dd>الكافيهات وقاعات البلايستيشن محتاجة كاشير سريع وآمن، يكمّل شغل حتى لو النت قطع، ويحسب الورديات وصلاحيات كل موظف.</dd></div>
+              <div><dt>WHAT I BUILT</dt><dd>برنامج ديسكتوب أوفلاين 100% فيه طلبات وفواتير وطباعة وتقارير وصلاحيات بالوردية، ومعاه أبلكيشن موبايل مكمّل.</dd></div>
+            </dl>
+            <div class="chips"><i>Electron</i><i>React</i><i>Vite</i><i>SQLite</i><i>React Native</i></div>
+          </div>
+          <div class="shot-col"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>taqfeela pos</span></div><div class="view"><img src="shots/pos.webp" alt="تقفيلة POS" loading="lazy"></div></div><div class="phone"><img src="shots/pos-m.webp" alt="تقفيلة على الموبايل" loading="lazy"></div></div>
+        </article>
+
+        <article class="case">
+          <div class="txt">
+            <span class="num">04 / SaaS</span>
+            <h3>حصاد</h3>
+            <div class="tagline">منصة محاسبة سحابية لمحلات سوق الخضار</div>
+            <ul class="facts"><li><b>Multi-tenant</b><span>عزل كامل لكل محل</span></li><li><b>Auto</b><span>نسخة تجريبية لكل عميل</span></li><li><b>Cloud</b><span>شغال من أي مكان</span></li></ul>
+            <dl>
+              <div><dt>THE PROBLEM</dt><dd>محلات الحِسبة (الكمسيون) بتدير حسابات معقدة بين المزارع والتاجر بالورقة والقلم.</dd></div>
+              <div><dt>WHAT I BUILT</dt><dd>SaaS متعدد العملاء بعزل كامل لبيانات كل محل، ولوحة سوبر أدمن، ونسخ تجريبية بتتعمل أوتوماتيك لكل عميل جديد.</dd></div>
+            </dl>
+            <div class="chips"><i>Django REST</i><i>React</i><i>Celery</i><i>Redis</i><i>PostgreSQL</i></div>
+          </div>
+          <div class="shot-col"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>hassad · saas</span></div><div class="view"><img src="shots/hisba.webp" alt="منصة حصاد" loading="lazy"></div></div><div class="phone"><img src="shots/hisba-m.webp" alt="حصاد على الموبايل" loading="lazy"></div></div>
+        </article>
+
+        <article class="case">
+          <div class="txt">
+            <span class="num">05 / هاردوير + ويب</span>
+            <h3>Savior</h3>
+            <div class="tagline">درون بيوصل للناس تحت الأنقاض</div>
+            <ul class="facts"><li><b>ISEF</b><span>مشروع مشارك</span></li><li><b>GPS</b><span>المواقع على الخريطة</span></li><li><b>ESP32</b><span>درون + حساسات</span></li></ul>
+            <dl>
+              <div><dt>THE PROBLEM</dt><dd>صعب توصل للناس اللي تحت الأنقاض بعد الكوارث الطبيعية والحروب، وكل دقيقة بتفرق.</dd></div>
+              <div><dt>WHAT I BUILT</dt><dd>درون بـ ESP32 و Arduino و GPS بيجمع بيانات الإنقاذ، وداشبورد ويب بيعرض المواقع على الخريطة.</dd></div>
+            </dl>
+            <div class="chips"><i>ESP32</i><i>Arduino</i><i>GPS</i><i>Node.js</i><i>Leaflet</i></div>
+            <span class="award">🏆 مشروع ISEF في الروبوتكس</span>
+          </div>
+          <div class="shot-col"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>savior · rescue dashboard</span></div><div class="view"><img src="shots/savior.webp" alt="داشبورد Savior" loading="lazy"></div></div><div class="phone"><img src="shots/savior-m.webp" alt="Savior على الموبايل" loading="lazy"></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MORE WORK (horizontal) ================= -->
+  <section class="more swipe" id="more">
+    <div class="wrap head sec-head">
+      <h2>أحدث<br>الأعمال</h2>
+      <p>مواقع وأنظمة عملتها لعملاء ولمشاريعي. اضغط على أي واحد وزوره.</p>
+    </div>
+    <div class="viewport" data-lenis-prevent-touch><div class="hscroll" id="hscroll"></div></div>
+    <div class="wrap garrows"><button class="ga" id="gPrev" type="button" aria-label="previous"></button><button class="ga" id="gNext" type="button" aria-label="next"></button></div>
+  </section>
+
+  <!-- ================= OTHER PROJECTS (CV list) ================= -->
+  <section class="others" id="others">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:30px"><h2>ومشاريع<br>تانية</h2><p>من الـ API للذكاء الاصطناعي للهاردوير.</p></div>
+      <div class="cv" id="cv"></div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" style="padding:40px 0 60px">
+    <div class="wrap">
+      <span class="eyebrow">TOOLBOX</span>
+      <div class="skills">
+        <div class="sk"><h5>🌐 فرونت إند</h5><ul><li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Vite</li></ul></div>
+        <div class="sk"><h5>⚙️ باك إند</h5><ul><li>Node.js</li><li>Express</li><li>Socket.io</li><li>Django</li><li>Flask</li><li>PostgreSQL</li><li>Redis</li></ul></div>
+        <div class="sk"><h5>🖥️ ديسكتوب وموبايل</h5><ul><li>Electron</li><li>C# / WPF</li><li>React Native</li><li>Expo</li><li>SQLite</li></ul></div>
+        <div class="sk"><h5>🤖 AI وهاردوير</h5><ul><li>TensorFlow</li><li>YOLO</li><li>Whisper</li><li>OpenCV</li><li>ESP32</li><li>Arduino</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="big" id="bigcta">يلا <span>نشتغل.</span></div>
+      <p>عندك فكرة لموقع أو سيستم أو أبلكيشن؟ ابعتلي وهرد عليك في أسرع وقت.</p>
+      <div class="clinks">
+        <a class="btn main" href="mailto:zyad262006@gmail.com">✉️ ابعتلي إيميل</a>
+        <a class="btn" href="https://wa.me/201120829566" target="_blank" rel="noopener">💬 واتساب</a>
+        <a class="btn" href="https://github.com/zyad630" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> زياد محمود</span>
+    <span>نسخ تانية: <a href="radio/">📻 الراديو</a> · <a href="metro/">🚇 المترو</a></span>
+  </div>
+</footer>
+
+<script>
+// storage can be blocked (private mode, data: URLs, strict cookie settings): never let that break the page
+const store = {
+  get: k => { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} },
+  del: k => { try { sessionStorage.removeItem(k); } catch {} },
+};
+// failsafe: the intro screen can never stay longer than 4 seconds, whatever happens
+setTimeout(() => { const l = document.getElementById('loader'); if (l) { l.remove(); window.__heroTl && window.__heroTl.play(); window.__lenis && window.__lenis.start(); } }, 6500);
+/* ============ اللغة: ?lang=en للإنجليزي ============ */
+const EN = new URLSearchParams(location.search).get('lang') === 'en';
+const L = (p, k) => (EN && p[k + '_en']) || p[k];
+const UI = EN ? { visit: 'Visit site ↗', cursor: 'Visit ↗', hint: '↓ Hover to scroll the full page' }
+              : { visit: 'زور الموقع ↗', cursor: 'زور ↗', hint: '↓ مرّر عشان تشوف الصفحة كلها' };
+const T_EN = {
+"زياد محمود ✺": "Zyad Mahmoud ✺",
+"الشغل": "Work",
+"أحدث الأعمال": "Recent work",
+"المهارات": "Skills",
+"تواصل": "Contact",
+"زياد": "Zyad",
+"محمود": "Mahmoud",
+"زياد محمود": "Zyad Mahmoud",
+"ويب و SaaS": "Web & SaaS",
+"برامج ديسكتوب": "Desktop apps",
+"أبلكيشنات موبايل": "Mobile apps",
+"ذكاء اصطناعي": "AI",
+"ESP32 و Arduino": "ESP32 & Arduino",
+"مشروع حقيقي": "real projects",
+"منصات مختلفة": "platforms",
+"لغات برمجة": "programming languages",
+"مواقع لعملاء": "client websites",
+"BUILT FOR · اتبنى على إيدي": "BUILT FOR",
+"قريبلك": "Qareeblak",
+"البيان": "Al-Bayan",
+"تراست": "Trust",
+"منصة أ. أمينة": "Amina Platform",
+"العربي للمحاسبة": "Alaraby Accounting",
+"بيعلي": "Bea3li",
+"حصاد": "Hassad",
+"تقفيلة": "Taqfeela",
+"شغل": "Selected",
+"مختار": "work",
+"مشاريع بتلخّص طريقتي: مشكلة حقيقية، حل كامل من الأول للآخر، ومستخدمين بيستعملوه فعلاً.": "Projects that sum up how I work: a real problem, an end-to-end solution, and people actually using it.",
+"01 / منصة ويب": "01 / Web platform",
+"المنصة الأكبر للخدمات في أسيوط الجديدة: +1000 مستخدم": "The largest services platform in New Assiut: 1,000+ users",
+"مستخدم على المنصة": "users on the platform",
+"لحظي": "Real-time","تتبع الطلبات": "order tracking",
+"من التصميم للنشر": "design to deployment",
+"عشان تلاقي سباك أو كهربائي أو مطعم أو سكن طلاب في المدينة كان لازم تسأل الناس، ومفيش مكان واحد موثوق.": "Finding a plumber, an electrician, a restaurant or student housing in the city meant asking around. There was no single place you could trust.",
+"منصة فيها كل خدمات المدينة: بحث ومقارنة وطلب، تقييمات حقيقية، شحن كروت، توصيل مشاوير وطرود بمندوب، وتتبع للطلب لحظة بلحظة.": "One platform for every service in the city: search, compare and order, real reviews, utility top-ups, rides and parcel delivery by courier, and real-time order tracking.",
+"زور الموقع ↗": "Visit site ↗",
+"02 / ديسكتوب + ويب": "02 / Desktop + web",
+"نظام إدارة كامل لمركز تدريب معتمد": "A complete management system for an accredited training center",
+"منتجات مترابطة": "connected products",
+"آلاف": "1000s",
+"طالب على السيستم": "students on the system",
+"إشعارات واتساب": "WhatsApp notifications",
+"مركز تدريب فيه آلاف الطلاب وفروع ودبلومات، والإدارة والمدفوعات والتواصل مع الطلاب كانوا ورق وواتساب يدوي.": "A training center with thousands of students, several branches and diplomas, running admin, payments and student communication on paper and manual WhatsApp.",
+"برنامج ديسكتوب لإدارة الطلاب والمدفوعات والإيصالات، وموقع وبوابة ويب للطلاب، وسيرفر واتساب بيبعت إشعارات أوتوماتيك.": "A desktop app for students, payments and receipts, a website and student web portal, and a WhatsApp server that sends notifications automatically.",
+"03 / ديسكتوب + موبايل": "03 / Desktop + mobile",
+"تقفيلة POS": "Taqfeela POS",
+"كاشير للكافيهات والمطاعم بيشتغل من غير نت": "A point-of-sale for cafés and restaurants that works without internet",
+"أوفلاين": "offline",
+"شيفتات على 24 ساعة": "shifts, 24/7",
+"ديسكتوب + موبايل": "desktop + mobile",
+"الكافيهات وقاعات البلايستيشن محتاجة كاشير سريع وآمن، يكمّل شغل حتى لو النت قطع، ويحسب الورديات وصلاحيات كل موظف.": "Cafés and gaming lounges need a fast, secure cashier that keeps working when the internet drops and tracks shifts and staff permissions.",
+"برنامج ديسكتوب أوفلاين 100% فيه طلبات وفواتير وطباعة وتقارير وصلاحيات بالوردية، ومعاه أبلكيشن موبايل مكمّل.": "A 100% offline desktop app with orders, invoices, printing, reports and per-shift permissions, plus a companion mobile app.",
+"منصة محاسبة سحابية لمحلات سوق الخضار": "Cloud accounting for wholesale produce traders",
+"عزل كامل لكل محل": "isolated data per shop",
+"نسخة تجريبية لكل عميل": "trial instance per client",
+"شغال من أي مكان": "works from anywhere",
+"محلات الحِسبة (الكمسيون) بتدير حسابات معقدة بين المزارع والتاجر بالورقة والقلم.": "Commission traders in produce markets manage complex farmer-to-buyer accounts with pen and paper.",
+"SaaS متعدد العملاء بعزل كامل لبيانات كل محل، ولوحة سوبر أدمن، ونسخ تجريبية بتتعمل أوتوماتيك لكل عميل جديد.": "A multi-tenant SaaS with fully isolated data per shop, a super-admin panel, and trial instances created automatically for every new client.",
+"05 / هاردوير + ويب": "05 / Hardware + web",
+"درون بيوصل للناس تحت الأنقاض": "A drone that finds people under the rubble",
+"مشروع مشارك": "competition project",
+"المواقع على الخريطة": "locations on a map",
+"درون + حساسات": "drone + sensors",
+"صعب توصل للناس اللي تحت الأنقاض بعد الكوارث الطبيعية والحروب، وكل دقيقة بتفرق.": "After earthquakes and wars, reaching people trapped under rubble is hard, and every minute counts.",
+"درون بـ ESP32 و Arduino و GPS بيجمع بيانات الإنقاذ، وداشبورد ويب بيعرض المواقع على الخريطة.": "A drone built with ESP32, Arduino and GPS that collects rescue data, with a web dashboard plotting locations on a map.",
+"🏆 مشروع ISEF في الروبوتكس": "🏆 ISEF robotics project",
+"أحدث": "Recent",
+"الأعمال": "work",
+"مواقع وأنظمة عملتها لعملاء ولمشاريعي. اضغط على أي واحد وزوره.": "Websites and systems I built for clients and my own products. Click any of them to visit.",
+"ومشاريع": "More",
+"تانية": "projects",
+"من الـ API للذكاء الاصطناعي للهاردوير.": "From APIs to AI to hardware.",
+"🌐 فرونت إند": "🌐 Frontend",
+"⚙️ باك إند": "⚙️ Backend",
+"🖥️ ديسكتوب وموبايل": "🖥️ Desktop & mobile",
+"🤖 AI وهاردوير": "🤖 AI & hardware",
+"يلا": "Let's",
+"نشتغل.": "work.",
+"عندك فكرة لموقع أو سيستم أو أبلكيشن؟ ابعتلي وهرد عليك في أسرع وقت.": "Have an idea for a website, a system or an app? Send me a message and I'll get back to you fast.",
+"✉️ ابعتلي إيميل": "✉️ Email me",
+"💬 واتساب": "💬 WhatsApp",
+"نسخ تانية:": "Other versions:",
+"📻 الراديو": "📻 Radio",
+"🚇 المترو": "🚇 Metro"
+};
+if (EN) {
+  document.title = 'Zyad Mahmoud | Full-Stack Developer';
+  document.querySelector('meta[name=description]').content = 'Zyad Mahmoud, full-stack developer: web platforms & SaaS, desktop software, mobile apps, AI and hardware. See my live projects and get in touch.';
+  document.getElementById('name').setAttribute('aria-label', 'Zyad Mahmoud');
+  document.getElementById('intro').innerHTML = '<span class="avail"><i></i>Available for new projects</span><br><br>A <b>Full-Stack</b> developer who builds websites, desktop software, mobile apps and AI models, and when needed, <b>hardware</b>.';
+  document.getElementById('statement').innerHTML = "I don't just write code. I own the idea end to end: <em>design</em>, frontend, backend, database and deployment, and I ship it as a <em>working product</em> used by real people.";
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = tw.nextNode());) { const k = n.nodeValue.trim(); if (k && T_EN[k]) n.nodeValue = n.nodeValue.replace(k, T_EN[k]); }
+  document.querySelectorAll('img[alt]').forEach(i => { if (/[\u0600-\u06FF]/.test(i.alt)) i.alt = 'Project screenshot'; });
+  document.getElementById('me').alt = 'Zyad Mahmoud';
+}
+// language switch: keeps the scroll position across the reload
+const langBtn = document.getElementById('langBtn');
+langBtn.textContent = EN ? 'عربي' : 'EN';
+langBtn.setAttribute('aria-label', EN ? 'التبديل للعربي' : 'Switch to English');
+langBtn.addEventListener('click', () => {
+  const u = new URL(location.href); EN ? u.searchParams.delete('lang') : u.searchParams.set('lang', 'en'); u.hash = '';
+  store.set('langScroll', String(Math.round(scrollY)));
+  location.href = u.toString();
+});
+
+/* ============ أحدث الأعمال (الجاليري الأفقي): عدّل هنا ============ */
+const MORE = [
+  { t_en:"Trust Contracting", d_en:"Website for a contracting, finishing and real-estate company: project gallery, unit search, before/after, and inspection requests.", tag_en:"Client", t:'تراست للمقاولات', d:'موقع شركة مقاولات وتشطيبات واستثمار عقاري: معرض مشاريع، بحث في الوحدات، قبل وبعد، وطلب معاينة.', s:['Next.js','Tailwind','Vercel'], img:'shots/trust.webp', tall:true, tag:'عميل', url:'https://trust-ten-mu.vercel.app/' },
+  { t_en:"Amina Platform", d_en:"Programming & AI learning platform for high-school students: a private account per student, assigned lessons, and accounts managed from an admin panel.", tag_en:"EdTech", t:'منصة أ. أمينة', d:'منصة تعليم برمجة وذكاء اصطناعي لطلاب الثانوي: حساب خاص لكل طالب، دروس مخصصة، وتفعيل الحسابات من لوحة تحكم.', s:['React','Auth','Vercel'], img:'shots/amina.webp', tag:'منصة تعليمية', url:'https://test-six-chi-48.vercel.app/' },
+  { t_en:"CyberAfrin", d_en:"Portfolio for a cybersecurity and penetration-testing specialist, with a cyber look and motion.", tag_en:"Portfolio", t:'CyberAfrin', d:'بورتفوليو لمتخصص أمن معلومات واختبار اختراق، بتصميم سايبر وحركة.', s:['HTML','CSS','JavaScript'], img:'shots/cyberafrin.webp', tag:'بورتفوليو', url:'https://cyberafrin.com/' },
+  { t_en:"Alaraby Accounting", d_en:"A complete web accounting system: chart of accounts, cash and banks, warehouses, sales, purchases and reports.", tag_en:"Accounting", t:'نظام العربي للمحاسبة', d:'نظام محاسبة كامل على الويب: فهرس حسابات، صناديق وبنوك، مستودعات، مبيعات ومشتريات وتقارير.', s:['JavaScript','Accounting','Vercel'], img:'shots/alaraby.webp', tag:'نظام محاسبة', url:'https://alaraby2.vercel.app/' },
+  { t_en:"Bea3li", d_en:"Turns WhatsApp chats into sales with AI: a 24/7 sales assistant that replies and closes orders on its own.", tag_en:"SaaS", t:'بيعلي', d:'بيحوّل محادثات واتساب لمبيعات بالذكاء الاصطناعي: مساعد مبيعات 24/7 بيرد ويقفل الطلبات لوحده.', s:['Next.js','TypeScript','Redis'], img:'shots/bea3li.webp', tag:'SaaS' },
+  { t_en:"Rental Management", d_en:"Real-estate & rentals system: contracts, collections and receipts, treasury, expenses and profit per building. Web, desktop and mobile.", tag_en:"System", t:'إدارة الإيجارات', d:'سيستم عقارات وإيجارات: عقود، تحصيل وإيصالات، خزنة، مصروفات، وأرباح كل عمارة. ويب وديسكتوب وموبايل.', s:['React','Node.js','Electron','SQLite'], img:'shots/rental.webp', tag:'سيستم' },
+  { t_en:"Distingo", d_en:"Website for a luxury chocolate brand: landing page, categories, about page and dashboard.", tag_en:"Brand", t:'Distingo', d:'موقع براند شوكولاتة فاخرة: لاندينج، أقسام، من نحن، وداشبورد.', s:['HTML','CSS','JavaScript'], img:'shots/distingo.webp', tag:'براند' },
+];
+const OTHERS = [
+  { t_en:"Centaur: AI fire detection", d_en:"Analyzes CCTV feeds and detects fire faster and cheaper than traditional sensors. ISEF 2024 project.", t:'Centaur: كشف الحرايق بالذكاء الاصطناعي', d:'نظام بيحلل كاميرات المراقبة ويكتشف الحريق أسرع وأرخص من الحساسات التقليدية. مشروع ISEF 2024.', s:'Computer Vision · Python' },
+  { t_en:"Video Shorts Maker", d_en:"Turns long videos into Shorts automatically: transcription, picking the strongest moments, and face tracking for vertical framing.", t:'Video Shorts Maker', d:'بياخد فيديو طويل ويطلّع منه Shorts لوحده: تفريغ الصوت، اختيار أقوى اللقطات، وتتبع الوش للكادر الطولي.', s:'Whisper · MediaPipe · MoviePy · PyTorch' },
+  { t_en:"Cardiac X-ray diagnosis", d_en:"An EfficientNet model that classifies cardiac X-ray images, with a web UI to upload an image and get a diagnosis.", t:'تشخيص أشعة القلب', d:'موديل EfficientNet بيصنّف صور أشعة القلب X-Ray، وعليه واجهة ويب ترفع الصورة وتاخد التشخيص.', s:'TensorFlow · Keras · Flask' },
+  { t_en:"Mashawir: ride-hailing app", d_en:"Passenger app and backend with real-time driver tracking and ride matching.", t:'مشاوير: تطبيق طلب رحلات', d:'تطبيق للراكب وباك إند بتتبع لحظي للسواق ومطابقة الرحلات.', s:'React Native · Express · MongoDB · Socket.io' },
+  { t_en:"ERP system", d_en:"Enterprise resource planning with a separate backend and frontend, ready to deploy with Docker and Nginx.", t:'نظام ERP', d:'نظام موارد مؤسسة بباك إند وفرونت منفصلين، متجهّز للنشر بـ Docker و Nginx.', s:'Python · Docker · Nginx' },
+  { t_en:"WhatsApp product offers", d_en:"Lets staff send product offers (retail / wholesale) to customers on WhatsApp, by category.", t:'عروض المنتجات على واتساب', d:'سيستم للموظفين يبعت عروض المنتجات للعملاء (قطاعي / جملة) على واتساب حسب القسم.', s:'Flask · SQLAlchemy · Twilio' },
+  { t_en:"StudyMate API", d_en:"Backend for a study app: subjects, tasks, schedule, progress tracking and reminders, secured with JWT.", t:'StudyMate API', d:'باك إند لتطبيق مذاكرة: مواد، تاسكات، جدول، متابعة تقدّم وتذكيرات، بحماية JWT.', s:'Flask · JWT · SQLAlchemy' },
+  { t_en:"RC car & GPS tracker", d_en:"A wirelessly controlled car built on ESP32, with real-time location tracking via NEO GPS.", t:'عربية RC وتراكر GPS', d:'عربية بتتحكم فيها لاسلكي بـ ESP32، وتتبع موقع لحظي بـ NEO GPS.', s:'C++ · ESP32 · Sensors' },
+];
+document.getElementById('hscroll').innerHTML = MORE.map(p => {
+  const tagName = p.url ? 'a' : 'div', href = p.url ? ` href="${p.url}" target="_blank" rel="noopener"` : '';
+  return `<article class="pcard">
+    <${tagName} class="thumb${p.tall ? ' tall' : ''}"${href}><img src="${p.img}" alt="${L(p,'t')}" loading="lazy"><span class="tag">${L(p,'tag')}</span>${p.tall ? '<span class="hint">' + UI.hint + '</span>' : ''}</${tagName}>
+    <div class="b"><h4>${L(p,'t')}</h4><p>${L(p,'d')}</p>
+    <div class="chips">${p.s.map(x => `<i>${x}</i>`).join('')}</div>
+    ${p.url ? `<a class="go" href="${p.url}" target="_blank" rel="noopener">${UI.visit}</a>` : ''}</div>
+  </article>`; }).join('');
+document.getElementById('cv').innerHTML = OTHERS.map((p, i) => `
+  <div class="row"><span class="n">${String(i + 1).padStart(2, '0')}</span><h4>${L(p,'t')}</h4><p>${L(p,'d')}</p><div class="st">${p.s}</div></div>`).join('');
+// gallery arrows (swipe mode)
+(() => {
+  const vp = document.querySelector('#more .viewport'), prev = document.getElementById('gPrev'), next = document.getElementById('gNext');
+  const rtl = () => document.documentElement.dir === 'rtl';
+  prev.textContent = rtl() ? '→' : '←'; next.textContent = rtl() ? '←' : '→';
+  const step = () => (vp.querySelector('.pcard')?.offsetWidth || 300) + 22;
+  const go = d => vp.scrollBy({ left: d * step() * (rtl() ? -1 : 1), behavior: 'smooth' });
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  const upd = () => { const max = vp.scrollWidth - vp.clientWidth, x = Math.abs(vp.scrollLeft); prev.disabled = x < 4; next.disabled = x > max - 4; };
+  vp.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+})();
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// split the statement into words so they can light up one by one on scroll
+(function split(node){
+  [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.append(s); } });
+      n.replaceWith(f);
+    } else split(n);
+  });
+})(document.getElementById('statement'));
+</script>
+
+<!-- animation libraries (the page still works without them) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const words = document.querySelectorAll('#statement .w');
+  const loader = document.getElementById('loader');
+  if (!window.gsap || !window.ScrollTrigger) { words.forEach(w => w.style.opacity = 1); loader.remove(); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { words.forEach(w => w.style.opacity = 1); loader.remove(); return; }
+
+  // smooth scrolling
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); lenis.scrollTo(a.getAttribute('href'), { offset: -20 }); }));
+  }
+
+  // page progress bar
+  gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+
+  /* ---- hero intro ---- */
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+  window.__heroTl = tl; window.__lenis = lenis;
+  const showIntro = !store.get('seenIntro') && scrollY < innerHeight / 2;
+  if (!showIntro) tl.from('#sun', { scale: 0, duration: 1.6 }, 0);
+  tl.from('#name .ln span', { yPercent: 110, duration: 1.3, stagger: .12 }, .2)
+    .from('#me', { yPercent: 30, opacity: 0, duration: 1.4 }, .45)
+    .from('#intro, .scroll-cue', { y: 20, opacity: 0, duration: 1 }, 1);
+
+  /* ---- intro loader (once per visit) ---- */
+  if (!showIntro) { loader.remove(); tl.play(); }
+  else {
+    store.set('seenIntro', '1');
+    lenis && lenis.stop();
+    const cnt = document.getElementById('lcount'), name = document.getElementById('lname'), term = document.getElementById('lterm'), core = document.getElementById('lcore');
+    const LINES = ['$ boot portfolio', '> loading 20 projects ....... |ok', '> web · desktop · mobile · ai · iot |ok', '> coffee level ............. |100%', '|✺ ready'];
+    const rows = LINES.map(() => term.appendChild(document.createElement('div')));
+    const o = { v: 0 };
+    gsap.set(core, { xPercent: -50, yPercent: -50 });
+    const sun = document.getElementById('sun');
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.loader .ltop', { opacity: 0, y: -10, duration: .6 })
+      .from(name, { opacity: 0, scale: .94, duration: 1 }, 0)
+      .to(o, { v: 100, duration: 2, ease: 'power2.inOut', onUpdate: () => {
+          const v = Math.round(o.v); cnt.firstChild.nodeValue = String(v).padStart(3, '0'); name.style.setProperty('--p', o.v + '%'); } }, 0);
+    // type the terminal lines one after another; the part after "|" is highlighted
+    LINES.forEach((line, i) => {
+      const [a, b = ''] = line.split('|'), full = a + b, c = { n: 0 };
+      intro.to(c, { n: full.length, duration: .32, ease: 'none', onUpdate: () => { rows[i].textContent = full.slice(0, Math.round(c.n)); },
+        onComplete: () => { rows[i].innerHTML = a + (b ? '<em>' + b + '</em>' : ''); } }, .1 + i * .38);
+    });
+    intro
+      .to(['.loader .ltop', '.loader .lbottom'], { opacity: 0, duration: .35 }, 2.1)
+      .to(name, { opacity: 0, scale: 1.06, duration: .45, ease: 'power2.in' }, 2.1)
+      // a dot appears and floods the whole screen...
+      .to(core, { scale: 1, duration: .25, ease: 'back.out(3)' }, 2.25)
+      .to(core, { width: () => Math.hypot(innerWidth, innerHeight) * 1.1, height: () => Math.hypot(innerWidth, innerHeight) * 1.1, duration: .6, ease: 'expo.in' }, 2.45)
+      // ...then shrinks and lands exactly where the hero sun is
+      .set(loader, { background: 'transparent' })
+      .to(core, { left: () => { const r = sun.getBoundingClientRect(); return r.left + r.width / 2; },
+                  top: () => { const r = sun.getBoundingClientRect(); return r.top + r.height / 2; },
+                  width: () => sun.offsetWidth, height: () => sun.offsetWidth, duration: 1, ease: 'expo.inOut' })
+      .add(() => { loader.remove(); lenis && lenis.start(); tl.play(); });
+    const skip = () => { if (intro.progress() < .97) intro.progress(1); };
+    loader.addEventListener('click', skip); addEventListener('keydown', skip, { once: true });
+  }
+
+  /* ---- custom cursor + magnetic buttons (mouse only) ---- */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const cur = document.getElementById('cursor'), label = cur.querySelector('span');
+    document.documentElement.classList.add('has-cursor');
+    const xTo = gsap.quickTo(cur, 'x', { duration: .3, ease: 'power3' }), yTo = gsap.quickTo(cur, 'y', { duration: .3, ease: 'power3' });
+    addEventListener('mousemove', e => { xTo(e.clientX); yTo(e.clientY); cur.classList.add('on'); });
+    document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+    document.addEventListener('mouseover', e => {
+      const big = e.target.closest('a.browser, a.thumb');
+      const link = !big && e.target.closest('a, button');
+      cur.classList.toggle('big', !!big); cur.classList.toggle('link', !!link);
+      label.textContent = big ? UI.cursor : '';
+    });
+    document.querySelectorAll('.btn, .golive, .logo').forEach(el => {
+      const mx = gsap.quickTo(el, 'x', { duration: .4, ease: 'power3' }), my = gsap.quickTo(el, 'y', { duration: .4, ease: 'power3' });
+      el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .35); my((e.clientY - r.top - r.height / 2) * .35); });
+      el.addEventListener('mouseleave', () => { mx(0); my(0); });
+    });
+  }
+
+  /* ---- hero parallax: name drifts up faster than the photo ---- */
+  gsap.to('#name', { yPercent: -60, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // fromTo + immediateRender:false so these don't capture the intro's starting values (scale 0 / hidden)
+  const heroScrub = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
+  gsap.fromTo('#me', { yPercent: 0, scale: 1 }, { yPercent: 12, scale: .94, ease: 'none', immediateRender: false, scrollTrigger: heroScrub });
+  gsap.fromTo('#sun', { scale: 1, opacity: 1 }, { scale: 1.5, opacity: .3, ease: 'none', immediateRender: false, scrollTrigger: { ...heroScrub } });
+
+  /* ---- statement words light up ---- */
+  gsap.to(words, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  document.querySelectorAll('.stats b').forEach(b => {
+    const n = +b.dataset.n, o = { v: 0 };
+    gsap.to(o, { v: n, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 85%' }, onUpdate: () => b.textContent = Math.round(o.v) + (o.v >= n ? '+' : '') });
+  });
+
+  /* ---- section headings ---- */
+  gsap.utils.toArray('.sec-head h2').forEach(h => gsap.from(h, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }));
+
+  /* ---- case studies: screenshot wipes in, text slides, image parallax inside the frame ---- */
+  gsap.utils.toArray('.case').forEach(c => {
+    const frame = c.querySelector('.browser'), img = c.querySelector('.view img');
+    gsap.from(frame, { clipPath: 'inset(0 0 100% 0 round 16px)', y: 60, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 75%' } });
+    gsap.from(c.querySelectorAll('.txt > *'), { y: 40, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 72%' } });
+    const ph = c.querySelector('.phone');
+    if (ph) { gsap.from(ph, { y: 120, opacity: 0, duration: 1.4, delay: .25, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 75%' } });
+      gsap.to(ph, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } }); }
+    if (!frame.classList.contains('square')) gsap.fromTo(img, { yPercent: 0 }, { yPercent: -13, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* ---- horizontal gallery: pinned on desktop, swipe on mobile ---- */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px) and (hover: hover) and (pointer: fine)', () => {
+    const more = document.getElementById('more'); more.classList.remove('swipe');
+    const track = document.getElementById('hscroll');
+    const dist = () => track.scrollWidth - innerWidth + 48;
+    const sign = document.documentElement.dir === 'rtl' ? 1 : -1;
+    gsap.to(track, { x: () => sign * dist(), ease: 'none',            // RTL: content overflows to the left, so move right
+      scrollTrigger: { trigger: '#more', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+    return () => more.classList.add('swipe');
+  });
+  gsap.from('.pcard', { y: 80, opacity: 0, duration: 1, stagger: .06, ease: 'power3.out', scrollTrigger: { trigger: '#more', start: 'top 70%' } });
+
+
+  gsap.from('.cv .row', { y: 40, opacity: 0, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '#cv', start: 'top 80%' } });
+
+  /* ---- skills + contact ---- */
+  gsap.from('.sk', { y: 50, opacity: 0, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.skills', start: 'top 85%' } });
+  gsap.from('#bigcta', { scale: .6, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '#contact', start: 'top 75%' } });
+  gsap.from('.clinks .btn', { y: 30, opacity: 0, duration: .8, stagger: .08, scrollTrigger: { trigger: '.clinks', start: 'top 90%' } });
+
+  addEventListener('load', () => {
+    ScrollTrigger.refresh();
+    const y = +store.get('langScroll'); store.del('langScroll');
+    if (y) { lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); ScrollTrigger.update(); }
+  });
+})();
+</script>
+</body>
+</html>
