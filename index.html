@@ -134,14 +134,17 @@
   .clients .row span:hover{color:var(--acc);-webkit-text-stroke-color:var(--acc)}
   .clients .row i{font-style:normal;color:var(--acc);font-size:24px;align-self:center}
   /* laptop + phone mockups for the featured cases */
-  .case .shot-col{position:relative;padding-bottom:20px}
-  .case .shot-col::after{content:"";position:absolute;bottom:0;left:-5%;right:-5%;height:20px;border-radius:2px 2px 16px 16px;
+  /* laptop + phone: the laptop shrinks to leave room so the phone sits beside the screen, not on top of it */
+  .case .shot-col{position:relative;padding-bottom:20px;--ps:0%;--pe:0%;padding-inline-start:var(--ps);padding-inline-end:var(--pe)}
+  .case .shot-col:has(.phone){--pe:19%}
+  .case:nth-child(even) .shot-col:has(.phone){--ps:19%;--pe:0%}
+  .case .shot-col::after{content:"";position:absolute;bottom:0;inset-inline-start:calc(var(--ps) - 5%);inset-inline-end:calc(var(--pe) - 5%);height:20px;border-radius:2px 2px 16px 16px;
     background:linear-gradient(#3b3733,#1c1a18 60%,#0f0e0d);box-shadow:0 20px 40px -10px rgba(0,0,0,.7)}
-  .case .shot-col::before{content:"";position:absolute;bottom:13px;left:50%;translate:-50% 0;width:16%;height:6px;border-radius:0 0 8px 8px;background:#0f0e0d;z-index:2}
+  .case .shot-col::before{content:"";position:absolute;bottom:13px;inset-inline-start:calc(var(--ps) + (100% - var(--ps) - var(--pe)) / 2 - 7%);width:14%;height:6px;border-radius:0 0 8px 8px;background:#0f0e0d;z-index:2}
   .case .browser{border:10px solid #1e1c1a;border-bottom-width:14px;border-radius:18px 18px 4px 4px;box-shadow:0 0 0 1px #3a3631,0 40px 80px -30px rgba(0,0,0,.8)}
-  .phone{position:absolute;z-index:3;inset-inline-end:-7%;bottom:-24px;width:25%;aspect-ratio:390/844;border:7px solid #111;border-radius:30px;overflow:hidden;background:#000;
+  .phone{position:absolute;z-index:3;inset-inline-end:-2%;bottom:-18px;width:22%;aspect-ratio:390/844;border:7px solid #111;border-radius:30px;overflow:hidden;background:#000;
     box-shadow:0 0 0 1px #3a3631,0 30px 60px -10px rgba(0,0,0,.85)}
-  .case:nth-child(even) .phone{inset-inline-end:auto;inset-inline-start:-7%}
+  .case:nth-child(even) .phone{inset-inline-end:auto;inset-inline-start:-2%}
   .phone::before{content:"";position:absolute;top:6px;left:50%;translate:-50% 0;width:32%;height:14px;border-radius:999px;background:#000;z-index:2}
   .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
   .award{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:#ffd5c4;background:rgba(255,90,31,.12);border:1px solid rgba(255,90,31,.35);padding:6px 14px;border-radius:999px}
@@ -253,8 +256,9 @@
     .case{grid-template-columns:1fr;gap:30px;padding:60px 0}
     .case:nth-child(even) .shot-col{order:0}
     .case .shot-col{order:-1}
-    .case:nth-child(even) .phone{inset-inline-start:auto;inset-inline-end:-2%}
-    .phone{inset-inline-end:-2%;width:28%;border-width:5px;border-radius:22px}
+    .case .shot-col:has(.phone), .case:nth-child(even) .shot-col:has(.phone){--ps:0%;--pe:21%}
+    .case:nth-child(even) .phone{inset-inline-start:auto;inset-inline-end:0}
+    .phone{inset-inline-end:0;width:24%;bottom:-10px;border-width:5px;border-radius:20px}
     .facts li{padding:10px}
     .facts b{font-size:15px}
     .facts span{font-size:11.5px;line-height:1.4;display:block}
