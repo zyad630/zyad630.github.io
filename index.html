@@ -86,7 +86,7 @@
   .marquee{background:var(--acc);color:#140700;overflow:hidden;padding:18px 0;rotate:-2deg;margin:40px -20px;direction:ltr}
   .marquee .track{display:flex;width:max-content;animation:mq 30s linear infinite}
   .marquee span{font-weight:800;font-size:clamp(22px,3vw,34px);white-space:nowrap;padding-inline:28px;display:flex;align-items:center;gap:56px}
-  .marquee span::after{content:"✺"}
+  .marquee span::after{content:"";width:10px;height:10px;border-radius:50%;background:#140700}
   @keyframes mq{to{transform:translateX(-50%)}}
 
   /* ---------- statement ---------- */
@@ -166,6 +166,7 @@
   /* swipe mode (touch screens / small widths): native horizontal scroll + arrows */
   .more.swipe .viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
   .more.swipe .viewport::-webkit-scrollbar{display:none}
+  @media (hover:hover) and (pointer:fine){ .more.swipe .viewport{cursor:grab} .more.swipe .viewport.drag{cursor:grabbing;scroll-snap-type:none;user-select:none} .more.swipe .viewport.drag .pcard{pointer-events:none} }
   .more.swipe .pcard{scroll-snap-align:center}
   .garrows{display:none;justify-content:flex-start;gap:10px;margin-top:26px}
   .more.swipe .garrows{display:flex}
@@ -271,14 +272,14 @@
 </style>
 </head>
 <body>
-<div class="loader" id="loader" aria-hidden="true"><div class="ltop"><span>ZYAD MAHMOUD ✺</span><span>PORTFOLIO</span></div><div class="lname" id="lname">زياد محمود</div><div class="lbottom"><div class="lterm" id="lterm"></div><b id="lcount">000<small>%</small></b></div><i class="lcore" id="lcore"></i></div>
+<div class="loader" id="loader" aria-hidden="true"><div class="ltop"><span>ZYAD MAHMOUD</span><span>PORTFOLIO</span></div><div class="lname" id="lname">زياد محمود</div><div class="lbottom"><div class="lterm" id="lterm"></div><b id="lcount">000<small>%</small></b></div><i class="lcore" id="lcore"></i></div>
 <div class="cursor" id="cursor"><span></span></div>
 <div class="grain"></div>
 <div class="progress" id="progress"></div>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top">زياد محمود ✺</a>
+    <a class="logo" href="#top">زياد محمود</a>
     <nav>
       <button class="lang" id="langBtn" type="button">EN</button>
       <a href="#work">الشغل</a>
@@ -329,7 +330,7 @@
   <!-- ================= CLIENTS / PRODUCTS STRIP ================= -->
   <section class="clients" aria-label="مشاريع ومنصات">
     <div class="wrap"><span class="eyebrow">BUILT FOR · اتبنى على إيدي</span></div>
-    <div class="row"><span>قريبلك</span><i>✺</i><span>البيان</span><i>✺</i><span>تراست</span><i>✺</i><span>منصة أ. أمينة</span><i>✺</i><span>CyberAfrin</span><i>✺</i><span>العربي للمحاسبة</span><i>✺</i><span>بيعلي</span><i>✺</i><span>حصاد</span><i>✺</i><span>تقفيلة</span><i>✺</i><span>Distingo</span><i>✺</i><span>قريبلك</span><i>✺</i><span>البيان</span><i>✺</i><span>تراست</span><i>✺</i><span>منصة أ. أمينة</span><i>✺</i><span>CyberAfrin</span><i>✺</i><span>العربي للمحاسبة</span><i>✺</i><span>بيعلي</span><i>✺</i><span>حصاد</span><i>✺</i><span>تقفيلة</span><i>✺</i><span>Distingo</span><i>✺</i></div>
+    <div class="row"><span>قريبلك</span><i>•</i><span>البيان</span><i>•</i><span>تراست</span><i>•</i><span>منصة أ. أمينة</span><i>•</i><span>CyberAfrin</span><i>•</i><span>العربي للمحاسبة</span><i>•</i><span>بيعلي</span><i>•</i><span>حصاد</span><i>•</i><span>تقفيلة</span><i>•</i><span>Distingo</span><i>•</i><span>قريبلك</span><i>•</i><span>البيان</span><i>•</i><span>تراست</span><i>•</i><span>منصة أ. أمينة</span><i>•</i><span>CyberAfrin</span><i>•</i><span>العربي للمحاسبة</span><i>•</i><span>بيعلي</span><i>•</i><span>حصاد</span><i>•</i><span>تقفيلة</span><i>•</i><span>Distingo</span><i>•</i></div>
   </section>
 
   <!-- ================= FEATURED WORK ================= -->
@@ -469,7 +470,6 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> زياد محمود</span>
-    <span>نسخ تانية: <a href="radio/">📻 الراديو</a> · <a href="metro/">🚇 المترو</a></span>
   </div>
 </footer>
 
@@ -488,7 +488,7 @@ const L = (p, k) => (EN && p[k + '_en']) || p[k];
 const UI = EN ? { visit: 'Visit site ↗', cursor: 'Visit ↗', hint: '↓ Hover to scroll the full page' }
               : { visit: 'زور الموقع ↗', cursor: 'زور ↗', hint: '↓ مرّر عشان تشوف الصفحة كلها' };
 const T_EN = {
-"زياد محمود ✺": "Zyad Mahmoud ✺",
+"زياد محمود": "Zyad Mahmoud",
 "الشغل": "Work",
 "أحدث الأعمال": "Recent work",
 "المهارات": "Skills",
@@ -569,10 +569,7 @@ const T_EN = {
 "نشتغل.": "work.",
 "عندك فكرة لموقع أو سيستم أو أبلكيشن؟ ابعتلي وهرد عليك في أسرع وقت.": "Have an idea for a website, a system or an app? Send me a message and I'll get back to you fast.",
 "✉️ ابعتلي إيميل": "✉️ Email me",
-"💬 واتساب": "💬 WhatsApp",
-"نسخ تانية:": "Other versions:",
-"📻 الراديو": "📻 Radio",
-"🚇 المترو": "🚇 Metro"
+"💬 واتساب": "💬 WhatsApp"
 };
 if (EN) {
   document.title = 'Zyad Mahmoud | Full-Stack Developer';
@@ -631,10 +628,26 @@ document.getElementById('cv').innerHTML = OTHERS.map((p, i) => `
   const rtl = () => document.documentElement.dir === 'rtl';
   prev.textContent = rtl() ? '→' : '←'; next.textContent = rtl() ? '←' : '→';
   const step = () => (vp.querySelector('.pcard')?.offsetWidth || 300) + 22;
-  const go = d => vp.scrollBy({ left: d * step() * (rtl() ? -1 : 1), behavior: 'smooth' });
+  const go = d => {
+    const from = vp.scrollLeft, dx = d * step() * (rtl() ? -1 : 1);
+    vp.scrollBy({ left: dx, behavior: 'smooth' });
+    setTimeout(() => { if (Math.abs(vp.scrollLeft - from) < 2) vp.scrollLeft = from + dx; upd(); }, 250); // fallback if smooth scroll didn't start
+    setTimeout(upd, 900);
+  };
   prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
   const upd = () => { const max = vp.scrollWidth - vp.clientWidth, x = Math.abs(vp.scrollLeft); prev.disabled = x < 4; next.disabled = x > max - 4; };
   vp.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  // mouse drag to scroll sideways (desktop); a real drag doesn't open the card link
+  let down = false, sx = 0, sl = 0, moved = 0;
+  vp.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = 0; sx = e.clientX; sl = vp.scrollLeft; vp.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); vp.scrollLeft = sl - dx; });
+  addEventListener('pointerup', e => {
+    if (!down) return; down = false; vp.classList.remove('drag');
+    const dx = e.clientX - sx;
+    if (Math.abs(dx) > 40) { vp.scrollLeft = sl; go(Math.sign(-dx) * (rtl() ? -1 : 1)); } // snap one card in the drag direction
+  });
+  vp.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  vp.addEventListener('dragstart', e => e.preventDefault());
 })();
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -690,7 +703,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     store.set('seenIntro', '1');
     lenis && lenis.stop();
     const cnt = document.getElementById('lcount'), name = document.getElementById('lname'), term = document.getElementById('lterm'), core = document.getElementById('lcore');
-    const LINES = ['$ boot portfolio', '> loading 20 projects ....... |ok', '> web · desktop · mobile · ai · iot |ok', '> coffee level ............. |100%', '|✺ ready'];
+    const LINES = ['$ boot portfolio', '> loading 20 projects ....... |ok', '> web · desktop · mobile · ai · iot |ok', '> coffee level ............. |100%', '|ready'];
     const rows = LINES.map(() => term.appendChild(document.createElement('div')));
     const o = { v: 0 };
     gsap.set(core, { xPercent: -50, yPercent: -50 });
@@ -770,17 +783,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     if (!frame.classList.contains('square')) gsap.fromTo(img, { yPercent: 0 }, { yPercent: -13, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* ---- horizontal gallery: pinned on desktop, swipe on mobile ---- */
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 901px) and (hover: hover) and (pointer: fine)', () => {
-    const more = document.getElementById('more'); more.classList.remove('swipe');
-    const track = document.getElementById('hscroll');
-    const dist = () => track.scrollWidth - innerWidth + 48;
-    const sign = document.documentElement.dir === 'rtl' ? 1 : -1;
-    gsap.to(track, { x: () => sign * dist(), ease: 'none',            // RTL: content overflows to the left, so move right
-      scrollTrigger: { trigger: '#more', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
-    return () => more.classList.add('swipe');
-  });
+  /* ---- horizontal gallery: never pins the page; it scrolls sideways on its own (swipe / drag / arrows) ---- */
   gsap.from('.pcard', { y: 80, opacity: 0, duration: 1, stagger: .06, ease: 'power3.out', scrollTrigger: { trigger: '#more', start: 'top 70%' } });
 
 
