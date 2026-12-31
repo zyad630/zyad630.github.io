@@ -3,7 +3,7 @@ window.PROJECTS = {
   "qareeblak": {
     "soon": true,
     "note": "قريبا",
-    "note_en": "soon"
+    "note_en": "coming soon"
   },
   "trust": {
     "url": "https://trust-ten-mu.vercel.app/"
@@ -16,5 +16,10 @@ window.PROJECTS = {
   },
   "alaraby": {
     "url": "https://alaraby2.vercel.app/"
+  },
+  "bea3li": {
+    "soon": true,
+    "note": "قريبا",
+    "note_en": "soon"
   }
 };
