@@ -126,9 +126,9 @@
   .facts li{background:var(--bg);padding:12px 14px}
   .facts b{display:block;font-size:20px;font-weight:800;color:var(--text);line-height:1.2}
   .facts span{font-size:12.5px;color:var(--muted)}
-  .clients{padding:10px 0 70px;overflow:hidden}
+  .clients{padding:10px 0 70px;overflow:hidden;direction:ltr}
   .clients .eyebrow{margin-bottom:22px}
-  .clients .row{display:flex;width:max-content;animation:mq 45s linear infinite;direction:ltr}
+  .clients .row{display:flex;width:max-content;animation:mq 45s linear infinite}
   .clients:hover .row{animation-play-state:paused}
   .clients .row span{font-size:clamp(30px,4.5vw,60px);font-weight:900;white-space:nowrap;padding-inline:34px;color:transparent;-webkit-text-stroke:1.2px rgba(241,236,228,.35);transition:color .3s,-webkit-text-stroke-color .3s}
   .clients .row span:hover{color:var(--acc);-webkit-text-stroke-color:var(--acc)}
@@ -151,10 +151,10 @@
 
   /* ---------- horizontal gallery ---------- */
   .more{position:relative;overflow:hidden;padding:90px 0 60px}
-  .more .head{margin-bottom:28px}
+  .more .head{margin-bottom:18px}
   .hscroll{display:flex;gap:22px;width:max-content;padding-inline:24px}
-  .pcard{width:min(520px,82vw);flex:none;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .4s}
-  .pcard:hover{border-color:var(--acc);transform:translateY(-8px)}
+  .pcard{width:min(520px,82vw);flex:none;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,translate .4s}
+  .pcard:hover{border-color:var(--acc);translate:0 -8px}
   .pcard .thumb{height:clamp(190px,30vh,280px);display:block;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 15%,var(--c,#ff5a1f) 0,transparent 60%),#100f0d}
   .pcard .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
   .pcard:hover .thumb img{transform:scale(1.06)}
@@ -167,7 +167,7 @@
   .pcard a.go{margin-top:14px;color:var(--acc);font-weight:600;font-size:14px}
 
   /* swipe mode (touch screens / small widths): native horizontal scroll + arrows */
-  .more.swipe .viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+  .more.swipe .viewport{overflow-x:auto;padding-top:10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
   .more.swipe .viewport::-webkit-scrollbar{display:none}
   @media (hover:hover) and (pointer:fine){ .more.swipe .viewport{cursor:grab} .more.swipe .viewport.drag{cursor:grabbing;scroll-snap-type:none;user-select:none} .more.swipe .viewport.drag .pcard{pointer-events:none} }
   .more.swipe .pcard{scroll-snap-align:center}
@@ -179,8 +179,21 @@
   /* visit links */
   .golive{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 22px;border-radius:999px;background:var(--acc);color:#140700;font-weight:700;font-size:14px;transition:background .25s}
   .golive:hover{background:var(--text)}
-  a.browser{display:block;transition:transform .4s}
-  a.browser:hover{transform:translateY(-6px)}
+  a.browser{display:block;transition:translate .4s}
+  a.browser:hover{translate:0 -6px}
+  /* "coming soon" projects: details stay visible, nothing to open */
+  .soonbtn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:22px;padding:11px 20px;border-radius:999px;border:1px dashed rgba(255,90,31,.55);background:rgba(255,90,31,.08);color:var(--acc2);font-weight:700;font-size:14px}
+  .pcard .soonbtn{margin-top:14px;padding:6px 14px;font-size:13px}
+  .cv .soonbtn{margin:0;margin-inline-start:10px;padding:2px 11px;font-size:12px;vertical-align:middle}
+  /* tape across the screenshot of a "coming soon" project (same look as the orange marquee) */
+  .browser .view{position:relative}
+  [data-soon] .view img, .thumb[data-soon] img{filter:brightness(.5) saturate(.7)}
+  .tape{position:absolute;z-index:2;top:50%;left:-10%;width:120%;translate:0 -50%;rotate:-7deg;overflow:hidden;direction:ltr;pointer-events:none;
+    background:var(--acc);color:#140700;padding:clamp(5px,.8vw,11px) 0;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .tape div{display:flex;width:max-content;animation:mq 40s linear infinite}
+  .tape b{display:flex;align-items:center;font-weight:900;font-size:clamp(17px,2.1vw,30px);line-height:1.5;white-space:nowrap}
+  .tape b::after{content:"";width:7px;height:7px;border-radius:50%;background:#140700;margin-inline:clamp(14px,1.8vw,26px)}
+  @media (prefers-reduced-motion:reduce){.tape div{animation:none}}
   /* tall screenshots scroll inside the frame on hover */
   .pcard .thumb.tall img{position:absolute;inset:0 0 auto 0;height:auto;object-fit:initial;transition:transform 6s cubic-bezier(.45,0,.55,1)}
   .pcard:hover .thumb.tall img{transform:translateY(calc(-100% + clamp(190px,30vh,280px)))}
@@ -346,7 +359,7 @@
       </div>
 
       <div id="cases">
-        <article class="case">
+        <article class="case" data-p="qareeblak">
           <div class="txt">
             <span class="num">01 / منصة ويب</span>
             <h3>قريبلك</h3>
@@ -357,12 +370,11 @@
               <div><dt>WHAT I BUILT</dt><dd>منصة فيها كل خدمات المدينة: بحث ومقارنة وطلب، تقييمات حقيقية، شحن كروت، توصيل مشاوير وطرود بمندوب، وتتبع للطلب لحظة بلحظة.</dd></div>
             </dl>
             <div class="chips"><i>Next.js</i><i>Express</i><i>Socket.io</i><i>PostgreSQL</i><i>Leaflet</i><i>Docker</i></div>
-            <a class="golive" href="https://www.qareeblak.com/" target="_blank" rel="noopener">زور الموقع ↗</a>
           </div>
-          <div class="shot-col"><a class="browser" href="https://www.qareeblak.com/" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>qareeblak.com</span></div><div class="view"><img src="shots/qareeblak.webp" alt="منصة قريبلك" loading="lazy"></div></a><div class="phone"><img src="shots/qareeblak-m.webp" alt="قريبلك على الموبايل" loading="lazy"></div></div>
+          <div class="shot-col"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>qareeblak</span></div><div class="view"><img src="shots/qareeblak.webp" alt="منصة قريبلك" loading="lazy"></div></div><div class="phone"><img src="shots/qareeblak-m.webp" alt="قريبلك على الموبايل" loading="lazy"></div></div>
         </article>
 
-        <article class="case">
+        <article class="case" data-p="bayan">
           <div class="txt">
             <span class="num">02 / ديسكتوب + ويب</span>
             <h3>البيان</h3>
@@ -377,7 +389,7 @@
           <div class="shot-col"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>albayan · landing</span></div><div class="view"><img src="shots/bayan.webp" alt="موقع البيان" loading="lazy"></div></div><div class="phone"><img src="shots/bayan-m.webp" alt="البيان على الموبايل" loading="lazy"></div></div>
         </article>
 
-        <article class="case">
+        <article class="case" data-p="taqfeela">
           <div class="txt">
             <span class="num">03 / ديسكتوب + موبايل</span>
             <h3>تقفيلة POS</h3>
@@ -392,7 +404,7 @@
           <div class="shot-col"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>taqfeela pos</span></div><div class="view"><img src="shots/pos.webp" alt="تقفيلة POS" loading="lazy"></div></div><div class="phone"><img src="shots/pos-m.webp" alt="تقفيلة على الموبايل" loading="lazy"></div></div>
         </article>
 
-        <article class="case">
+        <article class="case" data-p="hassad">
           <div class="txt">
             <span class="num">04 / SaaS</span>
             <h3>حصاد</h3>
@@ -407,7 +419,7 @@
           <div class="shot-col"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>hassad · saas</span></div><div class="view"><img src="shots/hisba.webp" alt="منصة حصاد" loading="lazy"></div></div><div class="phone"><img src="shots/hisba-m.webp" alt="حصاد على الموبايل" loading="lazy"></div></div>
         </article>
 
-        <article class="case">
+        <article class="case" data-p="savior">
           <div class="txt">
             <span class="num">05 / هاردوير + ويب</span>
             <h3>Savior</h3>
@@ -430,7 +442,7 @@
   <section class="more swipe" id="more">
     <div class="wrap head sec-head">
       <h2>أحدث<br>الأعمال</h2>
-      <p>مواقع وأنظمة عملتها لعملاء ولمشاريعي. اضغط على أي واحد وزوره.</p>
+      <p>مواقع وأنظمة عملتها لعملاء ولمشاريعي. اللي عليه «زور الموقع» اضغط عليه وهيفتحلك.</p>
     </div>
     <div class="viewport" data-lenis-prevent-touch><div class="hscroll" id="hscroll"></div></div>
     <div class="wrap garrows"><button class="ga" id="gPrev" type="button" aria-label="previous"></button><button class="ga" id="gNext" type="button" aria-label="next"></button></div>
@@ -477,6 +489,7 @@
   </div>
 </footer>
 
+<script src="projects.js"></script>
 <script>
 // storage can be blocked (private mode, data: URLs, strict cookie settings): never let that break the page
 const store = {
@@ -561,7 +574,7 @@ const T_EN = {
 "🏆 مشروع ISEF في الروبوتكس": "🏆 ISEF robotics project",
 "أحدث": "Recent",
 "الأعمال": "work",
-"مواقع وأنظمة عملتها لعملاء ولمشاريعي. اضغط على أي واحد وزوره.": "Websites and systems I built for clients and my own products. Click any of them to visit.",
+"مواقع وأنظمة عملتها لعملاء ولمشاريعي. اللي عليه «زور الموقع» اضغط عليه وهيفتحلك.": "Websites and systems I built for clients and my own products. Click any with a “Visit site” link to open it.",
 "ومشاريع": "More",
 "تانية": "projects",
 "من الـ API للذكاء الاصطناعي للهاردوير.": "From APIs to AI to hardware.",
@@ -596,36 +609,56 @@ langBtn.addEventListener('click', () => {
   location.href = u.toString();
 });
 
+/* ============ اللينكات وحالة «قريبًا»: من projects.js، بيتعدّل من لوحة التحكم ============ */
+const esc = x => String(x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const stateOf = id => {
+  const p = (window.PROJECTS || {})[id] || {};
+  return { soon: p.soon ? (EN ? p.note_en || 'Coming soon' : p.note || 'قريبًا') : '', url: !p.soon && /^https?:\/\//.test(p.url || '') ? p.url : '' };
+};
+const tape = t => `<div class="tape" aria-hidden="true"><div>${`<b><bdi>${esc(t)}</bdi></b>`.repeat(24)}</div></div>`; // even count: the loop moves by half
+const soonTag = t => `<span class="soonbtn">🔒 ${esc(t)}</span>`;
+document.querySelectorAll('.case[data-p]').forEach(c => {
+  const { soon, url } = stateOf(c.dataset.p), chips = c.querySelector('.chips'), frame = c.querySelector('.browser');
+  if (soon) { chips.insertAdjacentHTML('afterend', soonTag(soon)); frame.dataset.soon = soon; frame.querySelector('.view').insertAdjacentHTML('beforeend', tape(soon)); }
+  else if (url) {
+    chips.insertAdjacentHTML('afterend', `<a class="golive" href="${esc(url)}" target="_blank" rel="noopener">${UI.visit}</a>`);
+    const a = document.createElement('a'); a.className = frame.className; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    a.append(...frame.childNodes); frame.replaceWith(a);
+    a.querySelector('.bar span').textContent = new URL(url).hostname.replace(/^www\./, '');
+  }
+});
+
 /* ============ أحدث الأعمال (الجاليري الأفقي): عدّل هنا ============ */
 const MORE = [
-  { t_en:"Trust Contracting", d_en:"Website for a contracting, finishing and real-estate company: project gallery, unit search, before/after, and inspection requests.", tag_en:"Client", t:'تراست للمقاولات', d:'موقع شركة مقاولات وتشطيبات واستثمار عقاري: معرض مشاريع، بحث في الوحدات، قبل وبعد، وطلب معاينة.', s:['Next.js','Tailwind','Vercel'], img:'shots/trust.webp', tall:true, tag:'عميل', url:'https://trust-ten-mu.vercel.app/' },
-  { t_en:"Amina Platform", d_en:"Programming & AI learning platform for high-school students: a private account per student, assigned lessons, and accounts managed from an admin panel.", tag_en:"EdTech", t:'منصة أ. أمينة', d:'منصة تعليم برمجة وذكاء اصطناعي لطلاب الثانوي: حساب خاص لكل طالب، دروس مخصصة، وتفعيل الحسابات من لوحة تحكم.', s:['React','Auth','Vercel'], img:'shots/amina.webp', tag:'منصة تعليمية', url:'https://test-six-chi-48.vercel.app/' },
-  { t_en:"CyberAfrin", d_en:"Portfolio for a cybersecurity and penetration-testing specialist, with a cyber look and motion.", tag_en:"Portfolio", t:'CyberAfrin', d:'بورتفوليو لمتخصص أمن معلومات واختبار اختراق، بتصميم سايبر وحركة.', s:['HTML','CSS','JavaScript'], img:'shots/cyberafrin.webp', tag:'بورتفوليو', url:'https://cyberafrin.com/' },
-  { t_en:"Alaraby Accounting", d_en:"A complete web accounting system: chart of accounts, cash and banks, warehouses, sales, purchases and reports.", tag_en:"Accounting", t:'نظام العربي للمحاسبة', d:'نظام محاسبة كامل على الويب: فهرس حسابات، صناديق وبنوك، مستودعات، مبيعات ومشتريات وتقارير.', s:['JavaScript','Accounting','Vercel'], img:'shots/alaraby.webp', tag:'نظام محاسبة', url:'https://alaraby2.vercel.app/' },
-  { t_en:"Bea3li", d_en:"Turns WhatsApp chats into sales with AI: a 24/7 sales assistant that replies and closes orders on its own.", tag_en:"SaaS", t:'بيعلي', d:'بيحوّل محادثات واتساب لمبيعات بالذكاء الاصطناعي: مساعد مبيعات 24/7 بيرد ويقفل الطلبات لوحده.', s:['Next.js','TypeScript','Redis'], img:'shots/bea3li.webp', tag:'SaaS' },
-  { t_en:"Rental Management", d_en:"Real-estate & rentals system: contracts, collections and receipts, treasury, expenses and profit per building. Web, desktop and mobile.", tag_en:"System", t:'إدارة الإيجارات', d:'سيستم عقارات وإيجارات: عقود، تحصيل وإيصالات، خزنة، مصروفات، وأرباح كل عمارة. ويب وديسكتوب وموبايل.', s:['React','Node.js','Electron','SQLite'], img:'shots/rental.webp', tag:'سيستم' },
-  { t_en:"Distingo", d_en:"Website for a luxury chocolate brand: landing page, categories, about page and dashboard.", tag_en:"Brand", t:'Distingo', d:'موقع براند شوكولاتة فاخرة: لاندينج، أقسام، من نحن، وداشبورد.', s:['HTML','CSS','JavaScript'], img:'shots/distingo.webp', tag:'براند' },
+  { id:'trust', t_en:"Trust Contracting", d_en:"Website for a contracting, finishing and real-estate company: project gallery, unit search, before/after, and inspection requests.", tag_en:"Client", t:'تراست للمقاولات', d:'موقع شركة مقاولات وتشطيبات واستثمار عقاري: معرض مشاريع، بحث في الوحدات، قبل وبعد، وطلب معاينة.', s:['Next.js','Tailwind','Vercel'], img:'shots/trust.webp', tall:true, tag:'عميل' },
+  { id:'amina', t_en:"Amina Platform", d_en:"Programming & AI learning platform for high-school students: a private account per student, assigned lessons, and accounts managed from an admin panel.", tag_en:"EdTech", t:'منصة أ. أمينة', d:'منصة تعليم برمجة وذكاء اصطناعي لطلاب الثانوي: حساب خاص لكل طالب، دروس مخصصة، وتفعيل الحسابات من لوحة تحكم.', s:['React','Auth','Vercel'], img:'shots/amina.webp', tag:'منصة تعليمية' },
+  { id:'cyberafrin', t_en:"CyberAfrin", d_en:"Portfolio for a cybersecurity and penetration-testing specialist, with a cyber look and motion.", tag_en:"Portfolio", t:'CyberAfrin', d:'بورتفوليو لمتخصص أمن معلومات واختبار اختراق، بتصميم سايبر وحركة.', s:['HTML','CSS','JavaScript'], img:'shots/cyberafrin.webp', tag:'بورتفوليو' },
+  { id:'alaraby', t_en:"Alaraby Accounting", d_en:"A complete web accounting system: chart of accounts, cash and banks, warehouses, sales, purchases and reports.", tag_en:"Accounting", t:'نظام العربي للمحاسبة', d:'نظام محاسبة كامل على الويب: فهرس حسابات، صناديق وبنوك، مستودعات، مبيعات ومشتريات وتقارير.', s:['JavaScript','Accounting','Vercel'], img:'shots/alaraby.webp', tag:'نظام محاسبة' },
+  { id:'bea3li', t_en:"Bea3li", d_en:"Turns WhatsApp chats into sales with AI: a 24/7 sales assistant that replies and closes orders on its own.", tag_en:"SaaS", t:'بيعلي', d:'بيحوّل محادثات واتساب لمبيعات بالذكاء الاصطناعي: مساعد مبيعات 24/7 بيرد ويقفل الطلبات لوحده.', s:['Next.js','TypeScript','Redis'], img:'shots/bea3li.webp', tag:'SaaS' },
+  { id:'rental', t_en:"Rental Management", d_en:"Real-estate & rentals system: contracts, collections and receipts, treasury, expenses and profit per building. Web, desktop and mobile.", tag_en:"System", t:'إدارة الإيجارات', d:'سيستم عقارات وإيجارات: عقود، تحصيل وإيصالات، خزنة، مصروفات، وأرباح كل عمارة. ويب وديسكتوب وموبايل.', s:['React','Node.js','Electron','SQLite'], img:'shots/rental.webp', tag:'سيستم' },
+  { id:'distingo', t_en:"Distingo", d_en:"Website for a luxury chocolate brand: landing page, categories, about page and dashboard.", tag_en:"Brand", t:'Distingo', d:'موقع براند شوكولاتة فاخرة: لاندينج، أقسام، من نحن، وداشبورد.', s:['HTML','CSS','JavaScript'], img:'shots/distingo.webp', tag:'براند' },
 ];
 const OTHERS = [
-  { t_en:"Centaur: AI fire detection", d_en:"Analyzes CCTV feeds and detects fire faster and cheaper than traditional sensors. ISEF 2024 project.", t:'Centaur: كشف الحرايق بالذكاء الاصطناعي', d:'نظام بيحلل كاميرات المراقبة ويكتشف الحريق أسرع وأرخص من الحساسات التقليدية. مشروع ISEF 2024.', s:'Computer Vision · Python' },
-  { t_en:"Video Shorts Maker", d_en:"Turns long videos into Shorts automatically: transcription, picking the strongest moments, and face tracking for vertical framing.", t:'Video Shorts Maker', d:'بياخد فيديو طويل ويطلّع منه Shorts لوحده: تفريغ الصوت، اختيار أقوى اللقطات، وتتبع الوش للكادر الطولي.', s:'Whisper · MediaPipe · MoviePy · PyTorch' },
-  { t_en:"Cardiac X-ray diagnosis", d_en:"An EfficientNet model that classifies cardiac X-ray images, with a web UI to upload an image and get a diagnosis.", t:'تشخيص أشعة القلب', d:'موديل EfficientNet بيصنّف صور أشعة القلب X-Ray، وعليه واجهة ويب ترفع الصورة وتاخد التشخيص.', s:'TensorFlow · Keras · Flask' },
-  { t_en:"Mashawir: ride-hailing app", d_en:"Passenger app and backend with real-time driver tracking and ride matching.", t:'مشاوير: تطبيق طلب رحلات', d:'تطبيق للراكب وباك إند بتتبع لحظي للسواق ومطابقة الرحلات.', s:'React Native · Express · MongoDB · Socket.io' },
-  { t_en:"ERP system", d_en:"Enterprise resource planning with a separate backend and frontend, ready to deploy with Docker and Nginx.", t:'نظام ERP', d:'نظام موارد مؤسسة بباك إند وفرونت منفصلين، متجهّز للنشر بـ Docker و Nginx.', s:'Python · Docker · Nginx' },
-  { t_en:"WhatsApp product offers", d_en:"Lets staff send product offers (retail / wholesale) to customers on WhatsApp, by category.", t:'عروض المنتجات على واتساب', d:'سيستم للموظفين يبعت عروض المنتجات للعملاء (قطاعي / جملة) على واتساب حسب القسم.', s:'Flask · SQLAlchemy · Twilio' },
-  { t_en:"StudyMate API", d_en:"Backend for a study app: subjects, tasks, schedule, progress tracking and reminders, secured with JWT.", t:'StudyMate API', d:'باك إند لتطبيق مذاكرة: مواد، تاسكات، جدول، متابعة تقدّم وتذكيرات، بحماية JWT.', s:'Flask · JWT · SQLAlchemy' },
-  { t_en:"RC car & GPS tracker", d_en:"A wirelessly controlled car built on ESP32, with real-time location tracking via NEO GPS.", t:'عربية RC وتراكر GPS', d:'عربية بتتحكم فيها لاسلكي بـ ESP32، وتتبع موقع لحظي بـ NEO GPS.', s:'C++ · ESP32 · Sensors' },
+  { id:'centaur', t_en:"Centaur: AI fire detection", d_en:"Analyzes CCTV feeds and detects fire faster and cheaper than traditional sensors. ISEF 2024 project.", t:'Centaur: كشف الحرايق بالذكاء الاصطناعي', d:'نظام بيحلل كاميرات المراقبة ويكتشف الحريق أسرع وأرخص من الحساسات التقليدية. مشروع ISEF 2024.', s:'Computer Vision · Python' },
+  { id:'shorts', t_en:"Video Shorts Maker", d_en:"Turns long videos into Shorts automatically: transcription, picking the strongest moments, and face tracking for vertical framing.", t:'Video Shorts Maker', d:'بياخد فيديو طويل ويطلّع منه Shorts لوحده: تفريغ الصوت، اختيار أقوى اللقطات، وتتبع الوش للكادر الطولي.', s:'Whisper · MediaPipe · MoviePy · PyTorch' },
+  { id:'cardiac', t_en:"Cardiac X-ray diagnosis", d_en:"An EfficientNet model that classifies cardiac X-ray images, with a web UI to upload an image and get a diagnosis.", t:'تشخيص أشعة القلب', d:'موديل EfficientNet بيصنّف صور أشعة القلب X-Ray، وعليه واجهة ويب ترفع الصورة وتاخد التشخيص.', s:'TensorFlow · Keras · Flask' },
+  { id:'mashawir', t_en:"Mashawir: ride-hailing app", d_en:"Passenger app and backend with real-time driver tracking and ride matching.", t:'مشاوير: تطبيق طلب رحلات', d:'تطبيق للراكب وباك إند بتتبع لحظي للسواق ومطابقة الرحلات.', s:'React Native · Express · MongoDB · Socket.io' },
+  { id:'erp', t_en:"ERP system", d_en:"Enterprise resource planning with a separate backend and frontend, ready to deploy with Docker and Nginx.", t:'نظام ERP', d:'نظام موارد مؤسسة بباك إند وفرونت منفصلين، متجهّز للنشر بـ Docker و Nginx.', s:'Python · Docker · Nginx' },
+  { id:'offers', t_en:"WhatsApp product offers", d_en:"Lets staff send product offers (retail / wholesale) to customers on WhatsApp, by category.", t:'عروض المنتجات على واتساب', d:'سيستم للموظفين يبعت عروض المنتجات للعملاء (قطاعي / جملة) على واتساب حسب القسم.', s:'Flask · SQLAlchemy · Twilio' },
+  { id:'studymate', t_en:"StudyMate API", d_en:"Backend for a study app: subjects, tasks, schedule, progress tracking and reminders, secured with JWT.", t:'StudyMate API', d:'باك إند لتطبيق مذاكرة: مواد، تاسكات، جدول، متابعة تقدّم وتذكيرات، بحماية JWT.', s:'Flask · JWT · SQLAlchemy' },
+  { id:'rccar', t_en:"RC car & GPS tracker", d_en:"A wirelessly controlled car built on ESP32, with real-time location tracking via NEO GPS.", t:'عربية RC وتراكر GPS', d:'عربية بتتحكم فيها لاسلكي بـ ESP32، وتتبع موقع لحظي بـ NEO GPS.', s:'C++ · ESP32 · Sensors' },
 ];
 document.getElementById('hscroll').innerHTML = MORE.map(p => {
-  const tagName = p.url ? 'a' : 'div', href = p.url ? ` href="${p.url}" target="_blank" rel="noopener"` : '';
+  const { soon, url } = stateOf(p.id);
+  const tagName = url ? 'a' : 'div', href = url ? ` href="${esc(url)}" target="_blank" rel="noopener"` : soon ? ` data-soon="${esc(soon)}"` : '';
   return `<article class="pcard">
-    <${tagName} class="thumb${p.tall ? ' tall' : ''}"${href}><img src="${p.img}" alt="${L(p,'t')}" loading="lazy"><span class="tag">${L(p,'tag')}</span>${p.tall ? '<span class="hint">' + UI.hint + '</span>' : ''}</${tagName}>
+    <${tagName} class="thumb${p.tall ? ' tall' : ''}"${href}><img src="${p.img}" alt="${L(p,'t')}" loading="lazy">${soon ? tape(soon) : ''}<span class="tag">${L(p,'tag')}</span>${p.tall ? '<span class="hint">' + UI.hint + '</span>' : ''}</${tagName}>
     <div class="b"><h4>${L(p,'t')}</h4><p>${L(p,'d')}</p>
     <div class="chips">${p.s.map(x => `<i>${x}</i>`).join('')}</div>
-    ${p.url ? `<a class="go" href="${p.url}" target="_blank" rel="noopener">${UI.visit}</a>` : ''}</div>
+    ${url ? `<a class="go" href="${esc(url)}" target="_blank" rel="noopener">${UI.visit}</a>` : soon ? soonTag(soon) : ''}</div>
   </article>`; }).join('');
-document.getElementById('cv').innerHTML = OTHERS.map((p, i) => `
-  <div class="row"><span class="n">${String(i + 1).padStart(2, '0')}</span><h4>${L(p,'t')}</h4><p>${L(p,'d')}</p><div class="st">${p.s}</div></div>`).join('');
+document.getElementById('cv').innerHTML = OTHERS.map((p, i) => { const { soon, url } = stateOf(p.id); return `
+  <div class="row"><span class="n">${String(i + 1).padStart(2, '0')}</span><h4>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${L(p,'t')} ↗</a>` : L(p,'t')}${soon ? soonTag(soon) : ''}</h4><p>${L(p,'d')}</p><div class="st">${p.s}</div></div>`; }).join('');
 // gallery arrows (swipe mode)
 (() => {
   const vp = document.querySelector('#more .viewport'), prev = document.getElementById('gPrev'), next = document.getElementById('gNext');
@@ -643,8 +676,8 @@ document.getElementById('cv').innerHTML = OTHERS.map((p, i) => `
   vp.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   // mouse drag to scroll sideways (desktop); a real drag doesn't open the card link
   let down = false, sx = 0, sl = 0, moved = 0;
-  vp.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = 0; sx = e.clientX; sl = vp.scrollLeft; vp.classList.add('drag'); });
-  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); vp.scrollLeft = sl - dx; });
+  vp.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = 0; sx = e.clientX; sl = vp.scrollLeft; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved <= 6) return; vp.classList.add('drag'); vp.scrollLeft = sl - dx; }); // 'drag' disables the cards, so add it only once the mouse really moved: a plain click must still open the link
   addEventListener('pointerup', e => {
     if (!down) return; down = false; vp.classList.remove('drag');
     const dx = e.clientX - sx;
@@ -779,7 +812,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   /* ---- case studies: screenshot wipes in, text slides, image parallax inside the frame ---- */
   gsap.utils.toArray('.case').forEach(c => {
     const frame = c.querySelector('.browser'), img = c.querySelector('.view img');
-    gsap.from(frame, { clipPath: 'inset(0 0 100% 0 round 16px)', y: 60, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 75%' } });
+    gsap.from(frame, { clipPath: 'inset(0 0 100% 0 round 16px)', y: 60, duration: 1.4, ease: 'expo.out', clearProps: 'all', scrollTrigger: { trigger: c, start: 'top 75%' } });
     gsap.from(c.querySelectorAll('.txt > *'), { y: 40, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 72%' } });
     const ph = c.querySelector('.phone');
     if (ph) { gsap.from(ph, { y: 120, opacity: 0, duration: 1.4, delay: .25, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 75%' } });
@@ -788,7 +821,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   });
 
   /* ---- horizontal gallery: never pins the page; it scrolls sideways on its own (swipe / drag / arrows) ---- */
-  gsap.from('.pcard', { y: 80, opacity: 0, duration: 1, stagger: .06, ease: 'power3.out', scrollTrigger: { trigger: '#more', start: 'top 70%' } });
+  // cards and frames must not have a CSS transition on `transform`: GSAP would read a mid-transition value and leave them shifted
+  gsap.from('.pcard', { y: 80, opacity: 0, duration: 1, clearProps: 'all', stagger: .06, ease: 'power3.out', scrollTrigger: { trigger: '#more', start: 'top 70%' } });
 
 
   gsap.from('.cv .row', { y: 40, opacity: 0, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: '#cv', start: 'top 80%' } });
